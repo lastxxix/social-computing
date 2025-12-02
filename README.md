@@ -1,11 +1,38 @@
 # Social Computing Project
 
-## Install from requirements.txt
-```
-pip3 install requirements.txt
+## Installation
+
+### 1. Clone the repository
+```bash
+git clone https://github.com/lastxxix/social-computing.git
+cd social-computing
 ```
 
-## Export pip packets to requirements.txt
+### 2. Create a virtual environment (recommended)
+```bash
+python3 -m venv .venv
+source .venv/bin/activate  # On macOS/Linux
+# .venv\Scripts\activate  # On Windows
 ```
+
+### 3. Install dependencies
+```bash
+pip3 install -r requirements.txt
+```
+
+### 4. Configure environment variables
+Copy the `.env.example` file to `.env` and insert your credentials:
+```bash
+cp .env.example .env
+```
+
+Edit the `.env` file and insert your API key:
+```
+API_KEY = "your-api-key"
+```
+
+### Update dependencies
+To export installed dependencies to the `requirements.txt` file:
+```bash
 pip3 freeze > requirements.txt
 ```
