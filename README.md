@@ -21,14 +21,14 @@ pip3 install -r requirements.txt
 ```
 
 ### 4. Configure environment variables
-Copy the `.env.example` file to `.env` and insert your credentials:
+Copy the `src/.env.example` file to `src/.env` and insert your credentials:
 ```bash
-cp .env.example .env
+cp src/.env.example src/.env
 ```
 
 Edit the `.env` file and insert your API key:
 ```
-API_KEY = "your-api-key"
+ELSEVIER_API_KEY = "your-api-key"
 ```
 
 ### Update dependencies
