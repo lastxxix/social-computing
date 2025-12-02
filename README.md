@@ -24,6 +24,7 @@ pip3 install -r requirements.txt
 Copy the `src/.env.example` file to `src/.env` and insert your credentials:
 ```bash
 cp src/.env.example src/.env
+# copy src\.env.example src\.env  # On Windows
 ```
 
 Edit the `.env` file and insert your API key:
