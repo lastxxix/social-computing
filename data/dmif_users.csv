@@ -1,0 +1,89 @@
+,name,surname,email,role,subject_code,subject_name
+0,Fabio,Alessi,fabio.alessi@uniud.it,Professore Associato,INFO-01/A,Informatica
+1,Stefano,Ansoldi,stefano.ansoldi@uniud.it,Ricercatore Universitario,PHYS-02/A,"Fisica teorica delle interazioni fondamentali, modelli, metodi matematici e applicazioni"
+2,Paolo,Baiti,paolo.baiti@uniud.it,Ricercatore Universitario,MATH-03/A,Analisi matematica
+3,Demis,Ballis,demis.ballis@uniud.it,Professore Associato,INFO-01/A,Informatica
+4,Giovanni,Bellettini,giovanni.bellettini@uniud.it,Professore Ordinario,MATH-03/A,Analisi matematica
+5,Franco,Blanchini,franco.blanchini@uniud.it,Professore Ordinario,IINF-04/A,Automatica
+6,Enrico,Bozzo,enrico.bozzo@uniud.it,Ricercatore Universitario,MATH-05/A,Analisi numerica
+7,Giorgio,Brajnik,giorgio.brajnik@uniud.it,Professore Associato,IINF-05/A,Sistemi di elaborazione delle informazioni
+8,Dimitri,Breda,dimitri.breda@uniud.it,Professore Ordinario,MATH-05/A,Analisi numerica
+9,Stefano,Burigat,stefano.burigat@uniud.it,Ricercatore Universitario,INFO-01/A,Informatica
+10,Fabio,Buttussi,fabio.buttussi@uniud.it,Professore Associato,INFO-01/A,Informatica
+11,Alberto,Casagrande,alberto.casagrande@uniud.it,Ricercatore Universitario,INFO-01/A,Informatica
+12,Diego,Cattaruzza,diego.cattaruzza@uniud.it,Ricercatore L.240/10,MATH-06/A,Ricerca operativa
+13,Luca,Chittaro,luca.chittaro@uniud.it,Professore Ordinario,INFO-01/A,Informatica
+14,Marco,Comini,marco.comini@uniud.it,Professore Associato,INFO-01/A,Informatica
+15,Christina,Conti,christina.conti@uniud.it,Professoressa Ordinaria,CEAR-08/C,Progettazione tecnologica e ambientale dell'architettura
+16,Paolo,Coppola,paolo.coppola@uniud.it,Professore Associato,INFO-01/A,Informatica
+17,Pietro,Corvaja,pietro.corvaja@uniud.it,Professore Ordinario,MATH-02/B,Geometria
+18,Giovanna,D'agostino,giovanna.dagostino@uniud.it,Professoressa Associata,MATH-01/A,Logica matematica
+19,Lorenzo,D'ambrosio,lorenzo.dambrosio@uniud.it,Professore Associato,MATH-03/A,Analisi matematica
+20,Antonina,Dattolo,antonina.dattolo@uniud.it,Professoressa Associata,INFO-01/A,Informatica
+21,Barbara,De Lotto,barbara.delotto@uniud.it,Professoressa Associata,PHYS-01/A,Fisica sperimentale delle interazioni fondamentali e applicazioni
+22,Axel,De Nardin,axel.denardin@uniud.it,Ricercatore L.240/10,INFO-01/A,Informatica
+23,Pietro,De Poi,pietro.depoi@uniud.it,Professore Associato,MATH-02/B,Geometria
+24,Vincenzo,Della Mea,vincenzo.dellamea@uniud.it,Professore Associato,IINF-05/A,Sistemi di elaborazione delle informazioni
+25,Dario,Della Monica,dario.dellamonica@uniud.it,Professore Associato,INFO-01/A,Informatica
+26,Pietro,Di Gianantonio,pietro.digianantonio@uniud.it,Professore Associato,INFO-01/A,Informatica
+27,Vincenzo,Dimonte,vincenzo.dimonte@uniud.it,Professore Associato,MATH-01/A,Logica matematica
+28,Agostino,Dovier,agostino.dovier@uniud.it,Professore Ordinario,INFO-01/A,Informatica
+29,Carlo,Drioli,carlo.drioli@uniud.it,Professore Associato,IINF-05/A,Sistemi di elaborazione delle informazioni
+30,Matteo,Dunnhofer,matteo.dunnhofer@uniud.it,Ricercatore L.240/10,IINF-05/A,Sistemi di elaborazione delle informazioni
+31,Manuela,Farinosi,manuela.farinosi@uniud.it,Professoressa Associata,GSPS-06/A,Sociologia dei processi culturali e comunicativi
+32,Dario,Fasino,dario.fasino@uniud.it,Professore Associato,MATH-05/A,Analisi numerica
+33,Guglielmo,Feltrin,guglielmo.feltrin@uniud.it,Professore Associato,MATH-03/A,Analisi matematica
+34,Federico,Fogolari,federico.fogolari@uniud.it,Professore Associato,PHYS-06/A,"Fisica per le scienze della vita, l'ambiente e i beni culturali"
+35,Federico,Fontana,federico.fontana@uniud.it,Professore Associato,INFO-01/A,Informatica
+36,Gian Luca,Foresti,gianluca.foresti@uniud.it,Professore Ordinario,INFO-01/A,Informatica
+37,Andrea,Formisano,andrea.formisano@uniud.it,Professore Associato,INFO-01/A,Informatica
+38,Sara,Fortuna,sara.fortuna@uniud.it,Ricercatrice L.240/10,PHYS-06/A,"Fisica per le scienze della vita, l'ambiente e i beni culturali"
+39,Massimo,Franceschet,massimo.franceschet@uniud.it,Professore Associato,INFO-01/A,Informatica
+40,Lorenzo,Freddi,lorenzo.freddi@uniud.it,Professore Associato,MATH-03/A,Analisi matematica
+41,Luca,Geatti,luca.geatti@uniud.it,Ricercatore L.240/10,INFO-01/A,Informatica
+42,Paolo,Giannozzi,paolo.giannozzi@uniud.it,Professore Ordinario,PHYS-04/A,"Fisica teorica della materia, modelli, metodi matematici e applicazioni"
+43,Anna,Giordano Bruno,anna.giordanobruno@uniud.it,Professoressa Associata,MATH-02/A,Algebra
+44,Gianluca,Gorni,gianluca.gorni@uniud.it,Professore Ordinario,MATH-03/A,Analisi matematica
+45,Furio,Honsell,furio.honsell@uniud.it,Professore Ordinario,INFO-01/A,Informatica
+46,Aleks,Jevnikar,aleks.jevnikar@uniud.it,Professore Associato,MATH-03/A,Analisi matematica
+47,Giuseppe,Lancia,giuseppe.lancia@uniud.it,Professore Ordinario,MATH-06/A,Ricerca operativa
+48,Marina,Lenisa,marina.lenisa@uniud.it,Professoressa Associata,INFO-01/A,Informatica
+49,Davide,Liessi,davide.liessi@uniud.it,Ricercatore L.240/10,MATH-05/A,Analisi numerica
+50,Eddy,Maddalena,eddy.maddalena@uniud.it,Professore Associato,INFO-01/A,Informatica
+51,Mario,Mainardis,mario.mainardis@uniud.it,Professore Associato,MATH-02/A,Algebra
+52,Zaira,Manigrasso,zaira.manigrasso@uniud.it,Contrattista di ricerca L. 240/10,IINF-05/A,Sistemi di elaborazione delle informazioni
+53,Alberto Giulio,Marcone,alberto.marcone@uniud.it,Professore Ordinario,MATH-01/A,Logica matematica
+54,Niki,Martinel,niki.martinel@uniud.it,Professore Associato,INFO-01/A,Informatica
+55,Marisa,Michelini,marisa.michelini@uniud.it,Professore Senior,FIS/08,Didattica e storia della fisica
+56,Christian,Micheloni,christian.micheloni@uniud.it,Professore Ordinario,IINF-05/A,Sistemi di elaborazione delle informazioni
+57,Marino,Miculan,marino.miculan@uniud.it,Professore Ordinario,INFO-01/A,Informatica
+58,Claudio,Mirolo,claudio.mirolo@uniud.it,Ricercatore Universitario,INFO-01/A,Informatica
+59,Stefano,Mizzaro,stefano.mizzaro@uniud.it,Professore Ordinario,IINF-05/A,Sistemi di elaborazione delle informazioni
+60,Angelo,Montanari,angelo.montanari@uniud.it,Professore Ordinario,INFO-01/A,Informatica
+61,Simone,Monzani,simone.monzani@uniud.it,Professore Associato,PHYS-01/A,Fisica sperimentale delle interazioni fondamentali e applicazioni
+62,Roberta,Musina,roberta.musina@uniud.it,Professoressa Ordinaria,MATH-03/A,Analisi matematica
+63,Roberto,Pagliarini,roberto.pagliarini@uniud.it,Ricercatore L.240/10,INFO-01/A,Informatica
+64,Giovanni,Panti,giovanni.panti@uniud.it,Professore Ordinario,MATH-01/A,Logica matematica
+65,Franco,Parlamento,franco.parlamento@uniud.it,Professore Senior,MAT/01,Logica matematica
+66,Carla,Piazza,carla.piazza@uniud.it,Professoressa Ordinaria,INFO-01/A,Informatica
+67,Chiara,Piccolo,chiara.piccolo@uniud.it,Ricercatrice L.240/10,GSPS-08/A,Sociologia dei processi economici e del lavoro
+68,Claudio,Piciarelli,claudio.piciarelli@uniud.it,Professore Associato,INFO-01/A,Informatica
+69,Alberto,Policriti,alberto.policriti@uniud.it,Professore Ordinario,INFO-01/A,Informatica
+70,Daniele,Pranzetti,daniele.pranzetti@uniud.it,Ricercatore L.240/10,PHYS-02/A,"Fisica teorica delle interazioni fondamentali, modelli, metodi matematici e applicazioni"
+71,Gabriele,Puppis,gabriele.puppis@uniud.it,Professore Associato,INFO-01/A,Informatica
+72,Vincenzo,Riccio,vincenzo.riccio@uniud.it,Professore Associato,INFO-01/A,Informatica
+73,Ettore,Ritacco,ettore.ritacco@uniud.it,Professore Associato,IINF-05/A,Sistemi di elaborazione delle informazioni
+74,Kevin,Roitero,kevin.roitero@uniud.it,Ricercatore L.240/10,IINF-05/A,Sistemi di elaborazione delle informazioni
+75,Giulio,Romani,giulio.romani@uniud.it,Ricercatore L.240/10,MATH-03/A,Analisi matematica
+76,Daniele,Salvati,daniele.salvati@uniud.it,Professore Associato,IINF-05/A,Sistemi di elaborazione delle informazioni
+77,Ivan,Scagnetto,ivan.scagnetto@uniud.it,Ricercatore Universitario,INFO-01/A,Informatica
+78,Giuseppe,Serra,giuseppe.serra@uniud.it,Professore Associato,IINF-05/A,Sistemi di elaborazione delle informazioni
+79,Lauro,Snidaro,lauro.snidaro@uniud.it,Professore Associato,INFO-01/A,Informatica
+80,Sebastiano,Sonego,sebastiano.sonego@uniud.it,Professore Ordinario,MATH-04/A,Fisica matematica
+81,MICHAEL,Soprano,michael.soprano@uniud.it,Contrattista di ricerca L. 240/10,IINF-05/A,Sistemi di elaborazione delle informazioni
+82,Dario,Spirito,dario.spirito@uniud.it,Professore Associato,MATH-02/A,Algebra
+83,Andrea,Toma,andrea.toma@uniud.it,Ricercatore L.240/10,INFO-01/A,Informatica
+84,Stefano,Urbinati,stefano.urbinati@uniud.it,Professore Associato,MATH-02/B,Geometria
+85,Rossana,Vermiglio,rossana.vermiglio@uniud.it,Professoressa Ordinaria,MATH-05/A,Analisi numerica
+86,Nicola,Vitacolonna,nicola.vitacolonna@uniud.it,Ricercatore Universitario,INFO-01/A,Informatica
+87,Francesco,Zucconi,francesco.zucconi@uniud.it,Professore Ordinario,MATH-02/B,Geometria
