@@ -1,108 +1,69 @@
-% INIZIO PREAMBOLO
-
-% Definizione del tipo di documento, in questo caso è 'articolo'
-% Tra le parentesi quadre indichiamo alcune caratteristiche del documento
-\documentclass[a4paper,12pt]{article}
-
-% Packages
-\usepackage[italian]{babel} % Pacchetto per la lingua italiana
+\documentclass{article}
+\usepackage[italian]{babel}
 \usepackage{array}
-\usepackage{svg}        % Pacchetto per inserire gli svg
-\usepackage{graphicx}   % Pacchetto per inserire le immagini 
-\usepackage{sidecap}
-\usepackage[final]{pdfpages}
-\usepackage{geometry}
-\usepackage{multirow}
-\usepackage{hyperref}   % Pacchetto per link interattivi
-\usepackage{titlesec}   % Togliere le pagine e spazi vuoti prima dei titoli
-\usepackage{verbatim}
-\usepackage{csquotes}
-
-\geometry{margin=1in}   %imposta margini pagina a 1 pollice
-
-\usepackage{placeins}   %non fa slittare le immagini
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{hyperref}
+\usepackage{pdfpages}
+\usepackage{xcolor}
+\usepackage{subfigure}
+\usepackage{amsmath}
+\usepackage{relsize}
+\usepackage{amsfonts}
+\usepackage{array}
 \usepackage{subcaption}
-
-\titleformat{\chapter}[display]{\normalfont\huge\bfseries}{\thechapter}{20pt}{\Huge}
-\titlespacing*{\chapter}{0pt}{0pt}{20pt}
-\titlespacing*{\section}{0pt}{10pt}{0pt}  % Nessuno spazio dopo la sezione
-\titlespacing*{\subsection}{0pt}{10pt}{0pt}  % Nessuno spazio dopo la sottosezione
-% Codice
-\usepackage{minted}  % Importa il pacchetto per evidenziazione del codice
-\usepackage{xcolor}  % Per personalizzare i colori
-
-% Titolazione della pagina
-\title{\Huge\bfseries Università degli Studi di Udine}
-\date{} %A.A. 2024/2025
-
-% FINE PREAMBOLO
+\usepackage{graphicx}
+\hypersetup{hidelinks}
 
 \begin{document}
+
     \begin{titlepage}
-        \begin{center}
-            \Large{\textbf{Università degli studi di Udine}} \\
-            \vspace{1cm}
-            \large{\textbf{Dipartimento di scienze Matematiche, Informatiche e Fisiche}} \\
-            \vspace{1cm}
-            \large{A.A. 2025/2025} \\
-            \vspace{2cm}
-            \includegraphics{img/logo_uniud.jpeg} \\
-            \vspace{2cm}
-
-            \huge{\textbf{Progetto di Social Computing}} \\
-            \vspace{1cm}
-            \Large{\textbf{Analisi delle pubblicazioni degli afferenti del DMIF}} \\
-
-            \vfill
-            \large{Autori} \\
-            \vspace{0.5cm}
-            \normalsize{\begin{tabular}{ l l l }
-                000000  &   Cossidente Davide     & cossidente.davide@spes.uniud.it \\
+        \centering
+      
+        
+        {\Large \textsc{Università degli Studi di Udine}} \\[0.5cm]
+        {\large Dipartimento di Scienze Matematiche, Informatiche e Fisiche} \\[1.5cm]
+        
+        \includegraphics[width=0.35\textwidth]{img/uniud_logo.pdf} \\[2cm]
+        
+        {\huge \textbf{Progetto di Social Computing}} \\[3cm]
+        %{\Large ANALISI PUBBLICAZIONI \\ AFFERENTI DMIF} \\[3cm]
+       
+        \normalsize{
+            \begin{tabular}{ l l l }
+                166898  &   Cossidente Davide     & cossidente.davide@spes.uniud.it \\
                 167372  &   Nadal Mattia          & nadal.mattia@spes.uniud.it \\
                 168062  &   Rumiato Joshua        & rumiato.joshua@spes.uniud.it \\
-                000000  &   Zorzi Luca            & zorzi.luca@spes.uniud.it \\
+                167341  &   Zorzi Luca            & zorzi.luca001@spes.uniud.it \\
             \end{tabular}
-            }
-        \end{center}
+        }
+        \vfill
+        
+        {\large Anno Accademico 2024/2025} \\[0.3cm]
+        {\large \today} \\[0.5cm]
+        
+        
     \end{titlepage}
-
-
-    \newpage
     \tableofcontents
     \newpage
+    \section{Introduzione}
 
-    \newpage
-    \section{Traccia del problema}
+    Il presente elaborato illustra i risultati dell'analisi condotta sulle dinamiche di collaborazione scientifica all'interno del \textbf{Dipartimento di Matematica, Informatica e Fisica (DMIF)} dell'Università degli Studi di Udine.
+    L'obiettivo del progetto è applicare le metodologie e le metriche studiate nel corso di \textit{Social Computing} per esplorare la struttura sociale sottostante la produzione accademica.
 
-    \subsection{Introduzione}
+    \subsection{Obiettivi dell'analisi}
+    TODO:
 
-    Come visto durante il corso, uno dei compiti dei ricercatori scientifici è quello di pubblicare lavori con i risultati delle proprie ricerche. Esistono varie banche dati che raccolgono informazioni su queste pubblicazioni (autore/i, sede di pubblicazione, citazioni bibliografiche, ecc.): Google scholar, DBLP, Scopus, Web of Science, ecc.
+    \section{Raccolta dati}
+    TODO:
+
+    \section{Analisi e risultati}
+    \subsection{Collaborazioni interne al DMIF}
+    Il grafo di co-authorship è stato costruito modellando i ricercatori afferenti al DMIF come nodi e le pubblicazioni condivise come archi non orientati.
+    In fase di pre-elaborazione dei dati, è stata effettuata un'operazione di filtraggio per escludere i ricercatori che non presentavano collaborazioni interne al dipartimento. Nello specifico, sono stati rimossi \textbf{22 nodi isolati} (grado $d=0$), portando la rete finale a una dimensione di \textbf{66} nodi e \textbf{156} archi.
+    Questa scelta metodologica ci ha permesso di calcolare le metriche esclusivamente sulla porzione attiva della rete sociale, evitando distorsioni.
     
-    \subsection{Obiettivo}
+    La densità della rete risulta essere pari a \textbf{0.073}, un valore che, seppur numericamente basso, è fisiologico per le reti di collaborazione scientifica, dove le interazioni tendono a clusterizzarsi localmente piuttosto che distribuirsi uniformemente.
 
-    L'obiettivo del progetto è di presentare un'analisi "interessante" sulle pubblicazioni scientifiche degli afferenti del Dipartimento di Matematica, Informatica e Fisica (DMIF) dell'Università degli Studi di Udine, attingendo ai dati di Scopus. 
-    
-    Il lavoro va svolto in gruppi formati da tre o quattro persone. I gruppi più o meno numerosi verranno penalizzati. Per esigenze particolari si contattino i docenti al più presto. 
-
-    \subsection{Istruzioni}
-    Nel dettaglio, si dovrà:
-    \begin{enumerate}
-        \item individuare gli afferenti del DMIF
-        \item scaricare i dati delle loro pubblicazioni da Scopus
-        \item effettuare qualche analisi bibliometrica
-    \end{enumerate}
-    
-    In questa descrizione sono volutamente omessi alcuni dettagli e specifiche dei punti, in modo da fornire libertà sulla scelta di cosa realizzare in concreto. 
-    
-    Ci sono comunque  alcune fasi imprescindibili: 
-    \begin{itemize}
-        \item per il punto 1, si dovrà comprendere il dominio per individuare gli afferenti.
-        \item per il punto 2, si dovrà trovare, analizzare, capire e usare le API di Scopus
-        \item per il punto 3, si dovrà costruire (almeno) un grafo (ad es. citazioni, \textit{coauthorship}), visualizzarlo in qualche modo e analizzare alcune misure (centralità, comunità, ecc.).Si dovranno usare le librerie NetworkX e PyVis, eventualmente insieme ad altro a vostra scelta.
-    \end{itemize}
-
-    Si dovrà quindi consultare, se opportuno, la documentazione delle varie API e delle librerie. Viene concessa libertà nell'usare strumenti diversi, funzionalità non viste, scaricare dati aggiuntivi, ecc... purché (ovviamente) si rimanga attinenti alla consegna. Si eviti di derivare risultati aggiuntivi e sofisticati se prima non si ha lavorato sugli aspetti di base.
-
-    \newpage
-    \section{Analisi del problema}
-\end{document} 
+    Un dato rilevante riguarda la connettività: il \textbf{95.5\%} dei ricercatori appartiene alla \textit{Giant Component} (Componente Gigante), evidenziando che, nonostante la diversità dei settori disciplinari (Matematica, Informatica, Fisica), esiste un "core" collaborativo che unisce la quasi totalità del dipartimento. 
+    La distanza media all'interno di questa componente è di \textbf{3.16} passi, confermando la natura "Small World" del dipartimento.
+\end{document}
