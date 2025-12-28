@@ -50,22 +50,84 @@
     Il presente elaborato illustra i risultati dell'analisi condotta sulle dinamiche di collaborazione scientifica all'interno del \textbf{Dipartimento di Matematica, Informatica e Fisica (DMIF)} dell'Università degli Studi di Udine.
     L'obiettivo del progetto è applicare le metodologie e le metriche studiate nel corso di \textit{Social Computing} per esplorare la struttura sociale sottostante la produzione accademica.
 
-    \subsection{Obiettivi dell'analisi}
+    \section{Obiettivi dell'analisi}
     TODO:
 
     \section{Raccolta dati}
-    TODO:
+    La costruzione del dataset necessario per l'analisi bibliometrica ha seguito un processo sequenziale suddiviso in quattro fasi principali: identificazione degli afferenti, recupero dei profili Scopus, estrazione delle pubblicazioni e pulizia dei dati.
+    \subsection{Identificazione degli afferenti}
+    Il primo passo è consistito nel censire i ricercatori e i professori attualmente afferenti al dipartimento. Poichè non era disponibile un elenco strutturato a priori, è stato sviluppato uno \textit{scraper} web mirato per estrarre informazioni anagrafiche direttamente dalla pagina ufficiale del personale docente e ricercatore del DMIF.
 
+    \subsection{Ricerca ed estrazione delle pubblicazioni}
+    A partire dalla lista dei nominativi estratti, è stata effettuata una ricerca su Scopus per recuperare lo storico delle pubblicazioni scientifiche.
+    Per ogni nominativo è stata lanciata una query per ottenere i documenti associati, scaricando per ciascuno i metadati essenziali: titolo, data, abstract, lista dei co-autori, affiliazioni e numero di citazioni.
+
+    \subsection{Identificazione e consolidamento degli autori }
+    Successivamente, analizzando i metadati delle pubblicazioni recuperate, sono stati estratti e consolidati gli identificativi univoci (\textit{Author IDs}) dei ricercatori.
+    Questa fase ha richiesto un'attenzione particolare per risolvere le ambiguità. Sebbene per la maggior parte dei ricercatori l'associazione sia stata automatica filtrando per l'affiliazione "Università degli Studi di Udine", per alcuni profili è stato necessario un intervento manuale.
+
+    Un caso emblematico è stato quello di Giorgio Brajnik, le cui pubblicazioni su Scopus risultano sotto l'affiliazione \textit{Interaction Design Solutions Srl} anziché sotto l'ateneo udinese. Per questi casi, gli \textit{Author IDs} sono stati recuperati e verificati manualmente per garantire che le loro pubblicazioni venissero correttamente incluse nel grafo del dipartimento.
+
+    \subsection{Pulizia e consolidamento del dataset}
+    I dati raccolti sono stati infine normalizzati e puliti (rimozione duplicati, standardizzazione date e Macro-aree) ed esportati nei file definitivi \texttt{authors.parquet} e \texttt{publications.parquet}.
+
+    \newpage
     \section{Analisi e risultati}
     \subsection{Collaborazioni interne al DMIF}
     Il grafo di co-authorship è stato costruito modellando i ricercatori afferenti al DMIF come nodi e le pubblicazioni condivise come archi non orientati.
     In fase di pre-elaborazione dei dati, è stata effettuata un'operazione di filtraggio per escludere i ricercatori che non presentavano collaborazioni interne al dipartimento. Nello specifico, sono stati rimossi \textbf{22 nodi isolati} (grado $d=0$), portando la rete finale a una dimensione di \textbf{66} nodi e \textbf{156} archi.
     Questa scelta metodologica ci ha permesso di calcolare le metriche esclusivamente sulla porzione attiva della rete sociale, evitando distorsioni.
     
-    La densità della rete risulta essere pari a \textbf{0.073}, un valore che, seppur numericamente basso, è fisiologico per le reti di collaborazione scientifica, dove le interazioni tendono a clusterizzarsi localmente piuttosto che distribuirsi uniformemente.
+    \subsubsection{Proprietà globali e metriche di centralità}
 
-    Un dato rilevante riguarda la connettività: il \textbf{95.5\%} dei ricercatori appartiene alla \textit{Giant Component} (Componente Gigante), evidenziando che, nonostante la diversità dei settori disciplinari (Matematica, Informatica, Fisica), esiste un "core" collaborativo che unisce la quasi totalità del dipartimento. 
-    La distanza media all'interno di questa componente è di \textbf{3.16} passi, confermando la natura "Small World" del dipartimento.
-    
-    
+    L'analisi topologica del grafo rivela una struttura fortemente coesa. La rete presenta una densità pari a $0.073$, un valore fisiologico per le reti di collaborazione scientifica che tendono a essere sparse. Tuttavia, il dato più significativo è la connettività: circa il \textbf{95.5\%} dei ricercatori (63 su 66) appartiene alla \textit{Giant Component}. Questo dimostra l'esistenza di un solido "core" collaborativo che unisce quasi la totalità del dipartimento, garantendo che le informazioni e le competenze possano fluire trasversalmente tra le diverse aree disciplinari (vedi Figura~\ref{fig:subject_coauthorship_graph}).
+
+    \begin{figure}[htbp]
+        \centering
+        \includegraphics[width=0.9\textwidth]{img/subject_based_coauthorship.png}
+        \caption{Grafo delle collaborazioni interne. I nodi sono colorati per Macro-Area (Informatica, Matematica, Fisica) e dimensionati in base al numero di pubblicazioni.}
+        \label{fig:subject_coauthorship_graph}
+    \end{figure}
+
+    Approfondendo l'analisi a livello locale per individuare i \textit{Key Players} che sostengono questa struttura, sono state calcolate le metriche di centralità:
+
+    \begin{itemize}
+        \item \textbf{Degree centrality (hubs):} Misura il numero di collaboratori diretti. I risultati evidenziano come l'area di Informatica tenda a formare i gruppi più numerosi. Il ricercatore più connesso è \textbf{Gian Luca Foresti} ($d=19$), seguito da \textbf{Ivan Scagnetto} ($d=14$).
+        
+        \item \textbf{Betweenness centrality (bridges):} Misura la capacità di fare da "ponte" tra gruppi diversi. Un'alta betweenness indica che il ricercatore è cruciale per la coesione della rete. È interessante notare come ricercatori quali \textbf{Marino Miculan} e \textbf{Carla Piazza}, pur non avendo il massimo grado, mostrino un'alta betweenness (rispettivamente $0.169$ e $0.164$), agendo come connettori strategici tra sottogruppi che altrimenti rischierebbero l'isolamento.
+    \end{itemize}
+
+    La Tabella~\ref{tab:centrality} riassume i ricercatori più influenti per entrambe le metriche. Infine, i valori elevati di \textbf{Closeness Centrality} riscontrati confermano la natura \textit{Small World} della rete: grazie alla presenza di questi hub e connettori, la distanza media tra due ricercatori qualsiasi rimane molto contenuta ($\approx 3.16$ passi).
+
+    \begin{table}[htbp]
+        \centering 
+        \begin{tabular}{l|lc|lc}
+            \hline
+            \textbf{Rank} & \textbf{Nome (Degree)} & \textbf{D} & \textbf{Nome (Betweenness)} & \textbf{B} \\
+            \hline
+            1 & Gian Luca Foresti & 19 & Gian Luca Foresti & 0.328 \\
+            2 & Ivan Scagnetto & 14 & Marino Miculan & 0.169 \\
+            3 & Marino Miculan & 12 & Carla Piazza & 0.164 \\
+            4 & Alberto Policriti & 12 & Angelo Montanari & 0.142 \\
+            5 & Angelo Montanari & 11 & Giuseppe Serra & 0.139 \\
+            \hline
+        \end{tabular}
+        \caption{Top 5 Ricercatori per metriche di centralità}
+        \label{tab:centrality}
+    \end{table}
+    \newpage
+    \subsubsection{Analisi delle comunità}
+    Per indagare la struttura mesoscopica della rete e verificare l'esistenza di gruppi di ricerca coesi, è stato applicato l'algoritmo di Girvan-Newman. Questo algoritmo lavora rimuovendo progressivamente gli archi con la più alta betweenness, isolando così le comunità naturali del grafo.
+
+    L'analisi ha rilevato la presenza di \textbf{3 comunità distinte} (Figura~\ref{fig:community_coauthorship_graph}): 
+    \begin{itemize}
+        \item Comunità principale (56 nodi): raggruppa la maggioranza dei ricercatori attivi. La presenza di un'unica componente così vasta suggerisce un forte core collaborativo all'interno del dipartimento, indicando che le collaborazioni tendono a diffondersi attraverso le diverse aree disciplinari piuttosto che rimanere confinate in piccoli gruppi chiusi.
+        \item Comunità minori (7 e 3 nodi): rappresentano gruppi di ricerca più piccoli, strutturalmente separati dal nucleo principale. Questi potrebbero rappresentare gruppi di ricerca focalizzati su tematiche di nicchia o collaborazioni recenti che non hanno ancora stabilito "ponti" con il resto del dipartimento.
+    \end{itemize}
+    \begin{figure}[!h]
+        \centering
+        \includegraphics[width=0.9\textwidth]{img/community_based_coauthorship.png}
+        \caption{Grafo di co-authorship del DMIF. I nodi sono colorati in base alla Macro-Area di appartenenza. La dimensione del nodo è proporzionale al numero di pubblicazioni.}
+        \label{fig:community_coauthorship_graph}
+    \end{figure}
 \end{document}
