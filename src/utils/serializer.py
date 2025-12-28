@@ -21,7 +21,7 @@ def serialize_graph_to_json(G, output_path):
         print(f"Error while serializing the graph: {e}")
 
 
-def deserialize_json_graph(G, input_path):
+def deserialize_json_graph(input_path):
     """
     Deserialize a graph from a JSON file using the node-link format.
     """
