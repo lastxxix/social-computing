@@ -16,3 +16,5 @@ src/.env
 *.fls
 *.bak
 *.sav
+
+__pycache__/

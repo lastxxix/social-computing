@@ -1,0 +1,1473 @@
+{
+  "directed": false,
+  "multigraph": false,
+  "graph": {},
+  "nodes": [
+    {
+      "label": "INFO",
+      "title": "Fabio Alessi - Informatica - Total pubs: 24 | Area: INFO",
+      "color": "purple",
+      "size": 31.780538303479457,
+      "macro_area": "INFO",
+      "id": "6701609052"
+    },
+    {
+      "label": "PHYS",
+      "title": "Stefano Ansoldi - Fisica teorica delle interazioni fondamentali, modelli, metodi matematici e applicazioni - Total pubs: 312 | Area: PHYS",
+      "color": "magenta",
+      "size": 57.43003187809482,
+      "macro_area": "PHYS",
+      "id": "55883956700"
+    },
+    {
+      "label": "INFO",
+      "title": "Demis Ballis - Informatica - Total pubs: 56 | Area: INFO",
+      "color": "purple",
+      "size": 40.2535169073515,
+      "macro_area": "INFO",
+      "id": "8672549500"
+    },
+    {
+      "label": "IINF",
+      "title": "Franco Blanchini - Automatica - Total pubs: 307 | Area: IINF",
+      "color": "purple",
+      "size": 57.26847747587197,
+      "macro_area": "IINF",
+      "id": "57190660228"
+    },
+    {
+      "label": "MATH",
+      "title": "Enrico Bozzo - Analisi numerica - Total pubs: 37 | Area: MATH",
+      "color": "lime",
+      "size": 36.10917912644224,
+      "macro_area": "MATH",
+      "id": "8964011500"
+    },
+    {
+      "label": "IINF",
+      "title": "Giorgio Brajnik - Sistemi di elaborazione delle informazioni - Total pubs: 59 | Area: IINF",
+      "color": "purple",
+      "size": 40.775374439057195,
+      "macro_area": "IINF",
+      "id": "6603009854"
+    },
+    {
+      "label": "MATH",
+      "title": "Dimitri Breda - Analisi numerica - Total pubs: 73 | Area: MATH",
+      "color": "lime",
+      "size": 42.90459441148391,
+      "macro_area": "MATH",
+      "id": "12645095900"
+    },
+    {
+      "label": "INFO",
+      "title": "Stefano Burigat - Informatica - Total pubs: 25 | Area: INFO",
+      "color": "purple",
+      "size": 32.18875824868201,
+      "macro_area": "INFO",
+      "id": "11440712600"
+    },
+    {
+      "label": "INFO",
+      "title": "Fabio Buttussi - Informatica - Total pubs: 30 | Area: INFO",
+      "color": "purple",
+      "size": 34.011973816621555,
+      "macro_area": "INFO",
+      "id": "16229748200"
+    },
+    {
+      "label": "INFO",
+      "title": "Alberto Casagrande - Informatica - Total pubs: 43 | Area: INFO",
+      "color": "purple",
+      "size": 37.61200115693563,
+      "macro_area": "INFO",
+      "id": "23395669600"
+    },
+    {
+      "label": "INFO",
+      "title": "Luca Chittaro - Informatica - Total pubs: 199 | Area: INFO",
+      "color": "purple",
+      "size": 52.933048247244926,
+      "macro_area": "INFO",
+      "id": "7004119007"
+    },
+    {
+      "label": "INFO",
+      "title": "Marco Comini - Informatica - Total pubs: 27 | Area: INFO",
+      "color": "purple",
+      "size": 32.95836866004329,
+      "macro_area": "INFO",
+      "id": "6603435770"
+    },
+    {
+      "label": "INFO",
+      "title": "Paolo Coppola - Informatica - Total pubs: 22 | Area: INFO",
+      "color": "purple",
+      "size": 30.91042453358316,
+      "macro_area": "INFO",
+      "id": "7003282390"
+    },
+    {
+      "label": "MATH",
+      "title": "Pietro Corvaja - Geometria - Total pubs: 61 | Area: MATH",
+      "color": "purple",
+      "size": 41.10873864173311,
+      "macro_area": "MATH",
+      "id": "6602108322"
+    },
+    {
+      "label": "MATH",
+      "title": "Giovanna D'agostino - Logica matematica - Total pubs: 45 | Area: MATH",
+      "color": "purple",
+      "size": 38.06662489770319,
+      "macro_area": "MATH",
+      "id": "35617431600"
+    },
+    {
+      "label": "PHYS",
+      "title": "Barbara De Lotto - Fisica sperimentale delle interazioni fondamentali e applicazioni - Total pubs: 833 | Area: PHYS",
+      "color": "magenta",
+      "size": 67.25033642166844,
+      "macro_area": "PHYS",
+      "id": "7004895053"
+    },
+    {
+      "label": "INFO",
+      "title": "Axel De Nardin - Informatica - Total pubs: 22 | Area: INFO",
+      "color": "purple",
+      "size": 30.91042453358316,
+      "macro_area": "INFO",
+      "id": "57259162600"
+    },
+    {
+      "label": "MATH",
+      "title": "Pietro De Poi - Geometria - Total pubs: 23 | Area: MATH",
+      "color": "purple",
+      "size": 31.354942159291497,
+      "macro_area": "MATH",
+      "id": "23102741300"
+    },
+    {
+      "label": "IINF",
+      "title": "Vincenzo Della Mea - Sistemi di elaborazione delle informazioni - Total pubs: 149 | Area: IINF",
+      "color": "purple",
+      "size": 50.03946305945459,
+      "macro_area": "IINF",
+      "id": "7003376592"
+    },
+    {
+      "label": "INFO",
+      "title": "Dario Della Monica - Informatica - Total pubs: 61 | Area: INFO",
+      "color": "purple",
+      "size": 41.10873864173311,
+      "macro_area": "INFO",
+      "id": "57195719517"
+    },
+    {
+      "label": "INFO",
+      "title": "Pietro Di Gianantonio - Informatica - Total pubs: 33 | Area: INFO",
+      "color": "purple",
+      "size": 34.965075614664805,
+      "macro_area": "INFO",
+      "id": "6602461425"
+    },
+    {
+      "label": "INFO",
+      "title": "Agostino Dovier - Informatica - Total pubs: 147 | Area: INFO",
+      "color": "purple",
+      "size": 49.904325867787364,
+      "macro_area": "INFO",
+      "id": "6603827082"
+    },
+    {
+      "label": "IINF",
+      "title": "Carlo Drioli - Sistemi di elaborazione delle informazioni - Total pubs: 97 | Area: IINF",
+      "color": "purple",
+      "size": 45.74710978503383,
+      "macro_area": "IINF",
+      "id": "6603112728"
+    },
+    {
+      "label": "IINF",
+      "title": "Matteo Dunnhofer - Sistemi di elaborazione delle informazioni - Total pubs: 30 | Area: IINF",
+      "color": "purple",
+      "size": 34.011973816621555,
+      "macro_area": "IINF",
+      "id": "57200015315"
+    },
+    {
+      "label": "GSPS",
+      "title": "Manuela Farinosi - Sociologia dei processi culturali e comunicativi - Total pubs: 36 | Area: GSPS",
+      "color": "purple",
+      "size": 35.8351893845611,
+      "macro_area": "GSPS",
+      "id": "36995922000"
+    },
+    {
+      "label": "MATH",
+      "title": "Dario Fasino - Analisi numerica - Total pubs: 58 | Area: MATH",
+      "color": "lime",
+      "size": 40.60443010546419,
+      "macro_area": "MATH",
+      "id": "56233622600"
+    },
+    {
+      "label": "PHYS",
+      "title": "Federico Fogolari - Fisica per le scienze della vita, l'ambiente e i beni culturali - Total pubs: 164 | Area: PHYS",
+      "color": "purple",
+      "size": 50.99866427824199,
+      "macro_area": "PHYS",
+      "id": "56233125800"
+    },
+    {
+      "label": "INFO",
+      "title": "Federico Fontana - Informatica - Total pubs: 118 | Area: INFO",
+      "color": "purple",
+      "size": 47.70684624465665,
+      "macro_area": "INFO",
+      "id": "55970349500"
+    },
+    {
+      "label": "INFO",
+      "title": "Gian Luca Foresti - Informatica - Total pubs: 424 | Area: INFO",
+      "color": "purple",
+      "size": 60.49733455231958,
+      "macro_area": "INFO",
+      "id": "7006427233"
+    },
+    {
+      "label": "INFO",
+      "title": "Andrea Formisano - Informatica - Total pubs: 124 | Area: INFO",
+      "color": "purple",
+      "size": 48.20281565605037,
+      "macro_area": "INFO",
+      "id": "7003786950"
+    },
+    {
+      "label": "PHYS",
+      "title": "Sara Fortuna - Fisica per le scienze della vita, l'ambiente e i beni culturali - Total pubs: 67 | Area: PHYS",
+      "color": "purple",
+      "size": 42.046926193909655,
+      "macro_area": "PHYS",
+      "id": "28067666000"
+    },
+    {
+      "label": "INFO",
+      "title": "Massimo Franceschet - Informatica - Total pubs: 56 | Area: INFO",
+      "color": "purple",
+      "size": 40.2535169073515,
+      "macro_area": "INFO",
+      "id": "6603459161"
+    },
+    {
+      "label": "MATH",
+      "title": "Lorenzo Freddi - Analisi matematica - Total pubs: 37 | Area: MATH",
+      "color": "lime",
+      "size": 36.10917912644224,
+      "macro_area": "MATH",
+      "id": "55905652800"
+    },
+    {
+      "label": "INFO",
+      "title": "Luca Geatti - Informatica - Total pubs: 40 | Area: INFO",
+      "color": "purple",
+      "size": 36.88879454113936,
+      "macro_area": "INFO",
+      "id": "57204585138"
+    },
+    {
+      "label": "PHYS",
+      "title": "Paolo Giannozzi - Fisica teorica della materia, modelli, metodi matematici e applicazioni - Total pubs: 120 | Area: PHYS",
+      "color": "purple",
+      "size": 47.874917427820456,
+      "macro_area": "PHYS",
+      "id": "7004488307"
+    },
+    {
+      "label": "INFO",
+      "title": "Furio Honsell - Informatica - Total pubs: 101 | Area: INFO",
+      "color": "purple",
+      "size": 46.151205168412595,
+      "macro_area": "INFO",
+      "id": "6701508514"
+    },
+    {
+      "label": "MATH",
+      "title": "Giuseppe Lancia - Ricerca operativa - Total pubs: 91 | Area: MATH",
+      "color": "purple",
+      "size": 45.1085950651685,
+      "macro_area": "MATH",
+      "id": "6701584197"
+    },
+    {
+      "label": "INFO",
+      "title": "Marina Lenisa - Informatica - Total pubs: 62 | Area: INFO",
+      "color": "purple",
+      "size": 41.27134385045092,
+      "macro_area": "INFO",
+      "id": "8403006900"
+    },
+    {
+      "label": "MATH",
+      "title": "Davide Liessi - Analisi numerica - Total pubs: 11 | Area: MATH",
+      "color": "lime",
+      "size": 23.978952727983707,
+      "macro_area": "MATH",
+      "id": "57191190346"
+    },
+    {
+      "label": "INFO",
+      "title": "Eddy Maddalena - Informatica - Total pubs: 37 | Area: INFO",
+      "color": "purple",
+      "size": 36.10917912644224,
+      "macro_area": "INFO",
+      "id": "56382377600"
+    },
+    {
+      "label": "MATH",
+      "title": "Alberto Giulio Marcone - Logica matematica - Total pubs: 49 | Area: MATH",
+      "color": "purple",
+      "size": 38.91820298110626,
+      "macro_area": "MATH",
+      "id": "56375592100"
+    },
+    {
+      "label": "INFO",
+      "title": "Niki Martinel - Informatica - Total pubs: 91 | Area: INFO",
+      "color": "purple",
+      "size": 45.1085950651685,
+      "macro_area": "INFO",
+      "id": "52463990900"
+    },
+    {
+      "label": "IINF",
+      "title": "Christian Micheloni - Sistemi di elaborazione delle informazioni - Total pubs: 176 | Area: IINF",
+      "color": "purple",
+      "size": 51.70483995038151,
+      "macro_area": "IINF",
+      "id": "6507976201"
+    },
+    {
+      "label": "INFO",
+      "title": "Marino Miculan - Informatica - Total pubs: 103 | Area: INFO",
+      "color": "purple",
+      "size": 46.34728988229636,
+      "macro_area": "INFO",
+      "id": "6602346936"
+    },
+    {
+      "label": "IINF",
+      "title": "Stefano Mizzaro - Sistemi di elaborazione delle informazioni - Total pubs: 158 | Area: IINF",
+      "color": "purple",
+      "size": 50.62595033026967,
+      "macro_area": "IINF",
+      "id": "6603594721"
+    },
+    {
+      "label": "INFO",
+      "title": "Angelo Montanari - Informatica - Total pubs: 263 | Area: INFO",
+      "color": "purple",
+      "size": 55.721540321777645,
+      "macro_area": "INFO",
+      "id": "7101889543"
+    },
+    {
+      "label": "PHYS",
+      "title": "Simone Monzani - Fisica sperimentale delle interazioni fondamentali e applicazioni - Total pubs: 1235 | Area: PHYS",
+      "color": "magenta",
+      "size": 71.18826249062079,
+      "macro_area": "PHYS",
+      "id": "36721987100"
+    },
+    {
+      "label": "MATH",
+      "title": "Roberta Musina - Analisi matematica - Total pubs: 59 | Area: MATH",
+      "color": "lime",
+      "size": 40.775374439057195,
+      "macro_area": "MATH",
+      "id": "6602994423"
+    },
+    {
+      "label": "INFO",
+      "title": "Roberto Pagliarini - Informatica - Total pubs: 21 | Area: INFO",
+      "color": "purple",
+      "size": 30.44522437723423,
+      "macro_area": "INFO",
+      "id": "25229039800"
+    },
+    {
+      "label": "MATH",
+      "title": "Franco Parlamento - Logica matematica - Total pubs: 21 | Area: MATH",
+      "color": "purple",
+      "size": 30.44522437723423,
+      "macro_area": "MATH",
+      "id": "6506766296"
+    },
+    {
+      "label": "INFO",
+      "title": "Carla Piazza - Informatica - Total pubs: 118 | Area: INFO",
+      "color": "purple",
+      "size": 47.70684624465665,
+      "macro_area": "INFO",
+      "id": "56228866500"
+    },
+    {
+      "label": "GSPS",
+      "title": "Chiara Piccolo - Sociologia dei processi economici e del lavoro - Total pubs: 9 | Area: GSPS",
+      "color": "purple",
+      "size": 21.972245773362197,
+      "macro_area": "GSPS",
+      "id": "57219322070"
+    },
+    {
+      "label": "INFO",
+      "title": "Claudio Piciarelli - Informatica - Total pubs: 80 | Area: INFO",
+      "color": "purple",
+      "size": 43.82026634673881,
+      "macro_area": "INFO",
+      "id": "9039137600"
+    },
+    {
+      "label": "INFO",
+      "title": "Alberto Policriti - Informatica - Total pubs: 168 | Area: INFO",
+      "color": "purple",
+      "size": 51.239639794032584,
+      "macro_area": "INFO",
+      "id": "6701331312"
+    },
+    {
+      "label": "INFO",
+      "title": "Gabriele Puppis - Informatica - Total pubs: 55 | Area: INFO",
+      "color": "purple",
+      "size": 40.07333185232471,
+      "macro_area": "INFO",
+      "id": "6507419503"
+    },
+    {
+      "label": "INFO",
+      "title": "Vincenzo Riccio - Informatica - Total pubs: 30 | Area: INFO",
+      "color": "purple",
+      "size": 34.011973816621555,
+      "macro_area": "INFO",
+      "id": "57214054052"
+    },
+    {
+      "label": "IINF",
+      "title": "Kevin Roitero - Sistemi di elaborazione delle informazioni - Total pubs: 81 | Area: IINF",
+      "color": "purple",
+      "size": 43.94449154672439,
+      "macro_area": "IINF",
+      "id": "57191042663"
+    },
+    {
+      "label": "IINF",
+      "title": "Daniele Salvati - Sistemi di elaborazione delle informazioni - Total pubs: 38 | Area: IINF",
+      "color": "purple",
+      "size": 36.37586159726386,
+      "macro_area": "IINF",
+      "id": "53164878000"
+    },
+    {
+      "label": "INFO",
+      "title": "Ivan Scagnetto - Informatica - Total pubs: 65 | Area: INFO",
+      "color": "purple",
+      "size": 41.743872698956366,
+      "macro_area": "INFO",
+      "id": "56242036400"
+    },
+    {
+      "label": "IINF",
+      "title": "Giuseppe Serra - Sistemi di elaborazione delle informazioni - Total pubs: 144 | Area: IINF",
+      "color": "purple",
+      "size": 49.698132995760005,
+      "macro_area": "IINF",
+      "id": "10140344600"
+    },
+    {
+      "label": "INFO",
+      "title": "Lauro Snidaro - Informatica - Total pubs: 104 | Area: INFO",
+      "color": "purple",
+      "size": 46.44390899141372,
+      "macro_area": "INFO",
+      "id": "6507499895"
+    },
+    {
+      "label": "IINF",
+      "title": "Michael Soprano - Sistemi di elaborazione delle informazioni - Total pubs: 28 | Area: IINF",
+      "color": "purple",
+      "size": 33.32204510175204,
+      "macro_area": "IINF",
+      "id": "57203392311"
+    },
+    {
+      "label": "INFO",
+      "title": "Andrea Toma - Informatica - Total pubs: 21 | Area: INFO",
+      "color": "purple",
+      "size": 30.44522437723423,
+      "macro_area": "INFO",
+      "id": "56303677700"
+    },
+    {
+      "label": "MATH",
+      "title": "Rossana Vermiglio - Analisi numerica - Total pubs: 67 | Area: MATH",
+      "color": "lime",
+      "size": 42.046926193909655,
+      "macro_area": "MATH",
+      "id": "6603264892"
+    },
+    {
+      "label": "INFO",
+      "title": "Nicola Vitacolonna - Informatica - Total pubs: 17 | Area: INFO",
+      "color": "purple",
+      "size": 28.33213344056216,
+      "macro_area": "INFO",
+      "id": "56632540200"
+    },
+    {
+      "label": "MATH",
+      "title": "Francesco Zucconi - Geometria - Total pubs: 46 | Area: MATH",
+      "color": "purple",
+      "size": 38.286413964890954,
+      "macro_area": "MATH",
+      "id": "6701919237"
+    }
+  ],
+  "edges": [
+    {
+      "value": 7,
+      "title": "7 collaborations",
+      "source": "6701609052",
+      "target": "6701508514"
+    },
+    {
+      "value": 2,
+      "title": "2 collaborations",
+      "source": "6701609052",
+      "target": "6602461425"
+    },
+    {
+      "value": 2,
+      "title": "2 collaborations",
+      "source": "6701609052",
+      "target": "8403006900"
+    },
+    {
+      "value": 1,
+      "title": "1 collaborations",
+      "source": "6701609052",
+      "target": "56242036400"
+    },
+    {
+      "value": 179,
+      "title": "179 collaborations",
+      "source": "55883956700",
+      "target": "7004895053"
+    },
+    {
+      "value": 2,
+      "title": "2 collaborations",
+      "source": "8672549500",
+      "target": "6603435770"
+    },
+    {
+      "value": 1,
+      "title": "1 collaborations",
+      "source": "57190660228",
+      "target": "6603112728"
+    },
+    {
+      "value": 1,
+      "title": "1 collaborations",
+      "source": "57190660228",
+      "target": "53164878000"
+    },
+    {
+      "value": 1,
+      "title": "1 collaborations",
+      "source": "57190660228",
+      "target": "7006427233"
+    },
+    {
+      "value": 2,
+      "title": "2 collaborations",
+      "source": "57190660228",
+      "target": "12645095900"
+    },
+    {
+      "value": 1,
+      "title": "1 collaborations",
+      "source": "57190660228",
+      "target": "57191190346"
+    },
+    {
+      "value": 4,
+      "title": "4 collaborations",
+      "source": "8964011500",
+      "target": "56233622600"
+    },
+    {
+      "value": 7,
+      "title": "7 collaborations",
+      "source": "8964011500",
+      "target": "6603459161"
+    },
+    {
+      "value": 7,
+      "title": "7 collaborations",
+      "source": "8964011500",
+      "target": "55970349500"
+    },
+    {
+      "value": 1,
+      "title": "1 collaborations",
+      "source": "8964011500",
+      "target": "12645095900"
+    },
+    {
+      "value": 2,
+      "title": "2 collaborations",
+      "source": "6603009854",
+      "target": "6603594721"
+    },
+    {
+      "value": 1,
+      "title": "1 collaborations",
+      "source": "6603009854",
+      "target": "7004119007"
+    },
+    {
+      "value": 3,
+      "title": "3 collaborations",
+      "source": "6603009854",
+      "target": "35617431600"
+    },
+    {
+      "value": 3,
+      "title": "3 collaborations",
+      "source": "6603009854",
+      "target": "10140344600"
+    },
+    {
+      "value": 1,
+      "title": "1 collaborations",
+      "source": "6603009854",
+      "target": "56242036400"
+    },
+    {
+      "value": 33,
+      "title": "33 collaborations",
+      "source": "12645095900",
+      "target": "6603264892"
+    },
+    {
+      "value": 10,
+      "title": "10 collaborations",
+      "source": "12645095900",
+      "target": "57191190346"
+    },
+    {
+      "value": 1,
+      "title": "1 collaborations",
+      "source": "12645095900",
+      "target": "55905652800"
+    },
+    {
+      "value": 23,
+      "title": "23 collaborations",
+      "source": "11440712600",
+      "target": "7004119007"
+    },
+    {
+      "value": 28,
+      "title": "28 collaborations",
+      "source": "16229748200",
+      "target": "7004119007"
+    },
+    {
+      "value": 1,
+      "title": "1 collaborations",
+      "source": "23395669600",
+      "target": "25229039800"
+    },
+    {
+      "value": 8,
+      "title": "8 collaborations",
+      "source": "23395669600",
+      "target": "6701331312"
+    },
+    {
+      "value": 18,
+      "title": "18 collaborations",
+      "source": "23395669600",
+      "target": "56228866500"
+    },
+    {
+      "value": 2,
+      "title": "2 collaborations",
+      "source": "23395669600",
+      "target": "6602108322"
+    },
+    {
+      "value": 6,
+      "title": "6 collaborations",
+      "source": "7004119007",
+      "target": "7101889543"
+    },
+    {
+      "value": 1,
+      "title": "1 collaborations",
+      "source": "7004119007",
+      "target": "56242036400"
+    },
+    {
+      "value": 1,
+      "title": "1 collaborations",
+      "source": "7004119007",
+      "target": "6507499895"
+    },
+    {
+      "value": 1,
+      "title": "1 collaborations",
+      "source": "7004119007",
+      "target": "7006427233"
+    },
+    {
+      "value": 1,
+      "title": "1 collaborations",
+      "source": "7004119007",
+      "target": "7003282390"
+    },
+    {
+      "value": 1,
+      "title": "1 collaborations",
+      "source": "6603435770",
+      "target": "6602346936"
+    },
+    {
+      "value": 2,
+      "title": "2 collaborations",
+      "source": "7003282390",
+      "target": "57191042663"
+    },
+    {
+      "value": 2,
+      "title": "2 collaborations",
+      "source": "7003282390",
+      "target": "57203392311"
+    },
+    {
+      "value": 7,
+      "title": "7 collaborations",
+      "source": "7003282390",
+      "target": "7003376592"
+    },
+    {
+      "value": 9,
+      "title": "9 collaborations",
+      "source": "7003282390",
+      "target": "6603594721"
+    },
+    {
+      "value": 4,
+      "title": "4 collaborations",
+      "source": "7003282390",
+      "target": "56242036400"
+    },
+    {
+      "value": 2,
+      "title": "2 collaborations",
+      "source": "6602108322",
+      "target": "56228866500"
+    },
+    {
+      "value": 4,
+      "title": "4 collaborations",
+      "source": "6602108322",
+      "target": "6701919237"
+    },
+    {
+      "value": 3,
+      "title": "3 collaborations",
+      "source": "35617431600",
+      "target": "7101889543"
+    },
+    {
+      "value": 14,
+      "title": "14 collaborations",
+      "source": "35617431600",
+      "target": "6701331312"
+    },
+    {
+      "value": 1,
+      "title": "1 collaborations",
+      "source": "35617431600",
+      "target": "56375592100"
+    },
+    {
+      "value": 4,
+      "title": "4 collaborations",
+      "source": "35617431600",
+      "target": "10140344600"
+    },
+    {
+      "value": 1,
+      "title": "1 collaborations",
+      "source": "35617431600",
+      "target": "56233125800"
+    },
+    {
+      "value": 2,
+      "title": "2 collaborations",
+      "source": "35617431600",
+      "target": "57204585138"
+    },
+    {
+      "value": 142,
+      "title": "142 collaborations",
+      "source": "7004895053",
+      "target": "36721987100"
+    },
+    {
+      "value": 2,
+      "title": "2 collaborations",
+      "source": "7004895053",
+      "target": "7004895053"
+    },
+    {
+      "value": 16,
+      "title": "16 collaborations",
+      "source": "57259162600",
+      "target": "9039137600"
+    },
+    {
+      "value": 22,
+      "title": "22 collaborations",
+      "source": "57259162600",
+      "target": "7006427233"
+    },
+    {
+      "value": 2,
+      "title": "2 collaborations",
+      "source": "57259162600",
+      "target": "6602346936"
+    },
+    {
+      "value": 1,
+      "title": "1 collaborations",
+      "source": "57259162600",
+      "target": "56303677700"
+    },
+    {
+      "value": 3,
+      "title": "3 collaborations",
+      "source": "23102741300",
+      "target": "6701919237"
+    },
+    {
+      "value": 25,
+      "title": "25 collaborations",
+      "source": "7003376592",
+      "target": "57191042663"
+    },
+    {
+      "value": 5,
+      "title": "5 collaborations",
+      "source": "7003376592",
+      "target": "57203392311"
+    },
+    {
+      "value": 24,
+      "title": "24 collaborations",
+      "source": "7003376592",
+      "target": "6603594721"
+    },
+    {
+      "value": 4,
+      "title": "4 collaborations",
+      "source": "7003376592",
+      "target": "56242036400"
+    },
+    {
+      "value": 4,
+      "title": "4 collaborations",
+      "source": "7003376592",
+      "target": "56382377600"
+    },
+    {
+      "value": 4,
+      "title": "4 collaborations",
+      "source": "7003376592",
+      "target": "10140344600"
+    },
+    {
+      "value": 1,
+      "title": "1 collaborations",
+      "source": "7003376592",
+      "target": "7006427233"
+    },
+    {
+      "value": 2,
+      "title": "2 collaborations",
+      "source": "57195719517",
+      "target": "6507419503"
+    },
+    {
+      "value": 41,
+      "title": "41 collaborations",
+      "source": "57195719517",
+      "target": "7101889543"
+    },
+    {
+      "value": 1,
+      "title": "1 collaborations",
+      "source": "57195719517",
+      "target": "57204585138"
+    },
+    {
+      "value": 11,
+      "title": "11 collaborations",
+      "source": "6602461425",
+      "target": "6701508514"
+    },
+    {
+      "value": 4,
+      "title": "4 collaborations",
+      "source": "6602461425",
+      "target": "6602346936"
+    },
+    {
+      "value": 9,
+      "title": "9 collaborations",
+      "source": "6602461425",
+      "target": "8403006900"
+    },
+    {
+      "value": 2,
+      "title": "2 collaborations",
+      "source": "6602461425",
+      "target": "56242036400"
+    },
+    {
+      "value": 9,
+      "title": "9 collaborations",
+      "source": "6603827082",
+      "target": "6701331312"
+    },
+    {
+      "value": 10,
+      "title": "10 collaborations",
+      "source": "6603827082",
+      "target": "56228866500"
+    },
+    {
+      "value": 38,
+      "title": "38 collaborations",
+      "source": "6603827082",
+      "target": "7003786950"
+    },
+    {
+      "value": 11,
+      "title": "11 collaborations",
+      "source": "6603827082",
+      "target": "56233125800"
+    },
+    {
+      "value": 2,
+      "title": "2 collaborations",
+      "source": "6603827082",
+      "target": "7101889543"
+    },
+    {
+      "value": 3,
+      "title": "3 collaborations",
+      "source": "6603112728",
+      "target": "55970349500"
+    },
+    {
+      "value": 27,
+      "title": "27 collaborations",
+      "source": "6603112728",
+      "target": "53164878000"
+    },
+    {
+      "value": 41,
+      "title": "41 collaborations",
+      "source": "6603112728",
+      "target": "7006427233"
+    },
+    {
+      "value": 10,
+      "title": "10 collaborations",
+      "source": "6603112728",
+      "target": "56303677700"
+    },
+    {
+      "value": 3,
+      "title": "3 collaborations",
+      "source": "6603112728",
+      "target": "56242036400"
+    },
+    {
+      "value": 26,
+      "title": "26 collaborations",
+      "source": "57200015315",
+      "target": "6507976201"
+    },
+    {
+      "value": 15,
+      "title": "15 collaborations",
+      "source": "57200015315",
+      "target": "52463990900"
+    },
+    {
+      "value": 4,
+      "title": "4 collaborations",
+      "source": "57200015315",
+      "target": "7006427233"
+    },
+    {
+      "value": 3,
+      "title": "3 collaborations",
+      "source": "36995922000",
+      "target": "7006427233"
+    },
+    {
+      "value": 1,
+      "title": "1 collaborations",
+      "source": "36995922000",
+      "target": "57219322070"
+    },
+    {
+      "value": 5,
+      "title": "5 collaborations",
+      "source": "56233125800",
+      "target": "28067666000"
+    },
+    {
+      "value": 2,
+      "title": "2 collaborations",
+      "source": "56233125800",
+      "target": "10140344600"
+    },
+    {
+      "value": 4,
+      "title": "4 collaborations",
+      "source": "56233125800",
+      "target": "7004488307"
+    },
+    {
+      "value": 3,
+      "title": "3 collaborations",
+      "source": "55970349500",
+      "target": "53164878000"
+    },
+    {
+      "value": 2,
+      "title": "2 collaborations",
+      "source": "55970349500",
+      "target": "7006427233"
+    },
+    {
+      "value": 1,
+      "title": "1 collaborations",
+      "source": "55970349500",
+      "target": "6507419503"
+    },
+    {
+      "value": 1,
+      "title": "1 collaborations",
+      "source": "7006427233",
+      "target": "6603459161"
+    },
+    {
+      "value": 1,
+      "title": "1 collaborations",
+      "source": "7006427233",
+      "target": "7101889543"
+    },
+    {
+      "value": 106,
+      "title": "106 collaborations",
+      "source": "7006427233",
+      "target": "6507976201"
+    },
+    {
+      "value": 55,
+      "title": "55 collaborations",
+      "source": "7006427233",
+      "target": "6507499895"
+    },
+    {
+      "value": 68,
+      "title": "68 collaborations",
+      "source": "7006427233",
+      "target": "9039137600"
+    },
+    {
+      "value": 5,
+      "title": "5 collaborations",
+      "source": "7006427233",
+      "target": "6602346936"
+    },
+    {
+      "value": 12,
+      "title": "12 collaborations",
+      "source": "7006427233",
+      "target": "56303677700"
+    },
+    {
+      "value": 7,
+      "title": "7 collaborations",
+      "source": "7006427233",
+      "target": "56242036400"
+    },
+    {
+      "value": 47,
+      "title": "47 collaborations",
+      "source": "7006427233",
+      "target": "52463990900"
+    },
+    {
+      "value": 29,
+      "title": "29 collaborations",
+      "source": "7006427233",
+      "target": "53164878000"
+    },
+    {
+      "value": 1,
+      "title": "1 collaborations",
+      "source": "7006427233",
+      "target": "10140344600"
+    },
+    {
+      "value": 5,
+      "title": "5 collaborations",
+      "source": "7003786950",
+      "target": "6701331312"
+    },
+    {
+      "value": 2,
+      "title": "2 collaborations",
+      "source": "28067666000",
+      "target": "7004488307"
+    },
+    {
+      "value": 14,
+      "title": "14 collaborations",
+      "source": "6603459161",
+      "target": "7101889543"
+    },
+    {
+      "value": 3,
+      "title": "3 collaborations",
+      "source": "6603459161",
+      "target": "56228866500"
+    },
+    {
+      "value": 1,
+      "title": "1 collaborations",
+      "source": "55905652800",
+      "target": "6602994423"
+    },
+    {
+      "value": 27,
+      "title": "27 collaborations",
+      "source": "57204585138",
+      "target": "7101889543"
+    },
+    {
+      "value": 1,
+      "title": "1 collaborations",
+      "source": "57204585138",
+      "target": "6602346936"
+    },
+    {
+      "value": 2,
+      "title": "2 collaborations",
+      "source": "57204585138",
+      "target": "6701331312"
+    },
+    {
+      "value": 39,
+      "title": "39 collaborations",
+      "source": "6701508514",
+      "target": "8403006900"
+    },
+    {
+      "value": 10,
+      "title": "10 collaborations",
+      "source": "6701508514",
+      "target": "6602346936"
+    },
+    {
+      "value": 21,
+      "title": "21 collaborations",
+      "source": "6701508514",
+      "target": "56242036400"
+    },
+    {
+      "value": 1,
+      "title": "1 collaborations",
+      "source": "6701584197",
+      "target": "6701331312"
+    },
+    {
+      "value": 9,
+      "title": "9 collaborations",
+      "source": "8403006900",
+      "target": "56242036400"
+    },
+    {
+      "value": 2,
+      "title": "2 collaborations",
+      "source": "8403006900",
+      "target": "6602346936"
+    },
+    {
+      "value": 1,
+      "title": "1 collaborations",
+      "source": "57191190346",
+      "target": "6603264892"
+    },
+    {
+      "value": 5,
+      "title": "5 collaborations",
+      "source": "56382377600",
+      "target": "57203392311"
+    },
+    {
+      "value": 22,
+      "title": "22 collaborations",
+      "source": "56382377600",
+      "target": "6603594721"
+    },
+    {
+      "value": 14,
+      "title": "14 collaborations",
+      "source": "56382377600",
+      "target": "57191042663"
+    },
+    {
+      "value": 1,
+      "title": "1 collaborations",
+      "source": "56375592100",
+      "target": "6506766296"
+    },
+    {
+      "value": 1,
+      "title": "1 collaborations",
+      "source": "56375592100",
+      "target": "6701331312"
+    },
+    {
+      "value": 1,
+      "title": "1 collaborations",
+      "source": "52463990900",
+      "target": "56303677700"
+    },
+    {
+      "value": 1,
+      "title": "1 collaborations",
+      "source": "52463990900",
+      "target": "56242036400"
+    },
+    {
+      "value": 77,
+      "title": "77 collaborations",
+      "source": "52463990900",
+      "target": "6507976201"
+    },
+    {
+      "value": 15,
+      "title": "15 collaborations",
+      "source": "52463990900",
+      "target": "9039137600"
+    },
+    {
+      "value": 1,
+      "title": "1 collaborations",
+      "source": "52463990900",
+      "target": "10140344600"
+    },
+    {
+      "value": 13,
+      "title": "13 collaborations",
+      "source": "6507976201",
+      "target": "6507499895"
+    },
+    {
+      "value": 35,
+      "title": "35 collaborations",
+      "source": "6507976201",
+      "target": "9039137600"
+    },
+    {
+      "value": 1,
+      "title": "1 collaborations",
+      "source": "6507976201",
+      "target": "10140344600"
+    },
+    {
+      "value": 7,
+      "title": "7 collaborations",
+      "source": "6602346936",
+      "target": "56242036400"
+    },
+    {
+      "value": 2,
+      "title": "2 collaborations",
+      "source": "6602346936",
+      "target": "57214054052"
+    },
+    {
+      "value": 1,
+      "title": "1 collaborations",
+      "source": "6602346936",
+      "target": "56228866500"
+    },
+    {
+      "value": 2,
+      "title": "2 collaborations",
+      "source": "6602346936",
+      "target": "9039137600"
+    },
+    {
+      "value": 2,
+      "title": "2 collaborations",
+      "source": "6602346936",
+      "target": "56632540200"
+    },
+    {
+      "value": 8,
+      "title": "8 collaborations",
+      "source": "6603594721",
+      "target": "10140344600"
+    },
+    {
+      "value": 23,
+      "title": "23 collaborations",
+      "source": "6603594721",
+      "target": "57203392311"
+    },
+    {
+      "value": 55,
+      "title": "55 collaborations",
+      "source": "6603594721",
+      "target": "57191042663"
+    },
+    {
+      "value": 20,
+      "title": "20 collaborations",
+      "source": "6603594721",
+      "target": "56242036400"
+    },
+    {
+      "value": 11,
+      "title": "11 collaborations",
+      "source": "7101889543",
+      "target": "6701331312"
+    },
+    {
+      "value": 15,
+      "title": "15 collaborations",
+      "source": "7101889543",
+      "target": "6507419503"
+    },
+    {
+      "value": 6,
+      "title": "6 collaborations",
+      "source": "7101889543",
+      "target": "56632540200"
+    },
+    {
+      "value": 4,
+      "title": "4 collaborations",
+      "source": "7101889543",
+      "target": "56228866500"
+    },
+    {
+      "value": 1,
+      "title": "1 collaborations",
+      "source": "25229039800",
+      "target": "56228866500"
+    },
+    {
+      "value": 1,
+      "title": "1 collaborations",
+      "source": "25229039800",
+      "target": "6701331312"
+    },
+    {
+      "value": 9,
+      "title": "9 collaborations",
+      "source": "6506766296",
+      "target": "6701331312"
+    },
+    {
+      "value": 25,
+      "title": "25 collaborations",
+      "source": "56228866500",
+      "target": "6701331312"
+    },
+    {
+      "value": 1,
+      "title": "1 collaborations",
+      "source": "56228866500",
+      "target": "10140344600"
+    },
+    {
+      "value": 1,
+      "title": "1 collaborations",
+      "source": "56228866500",
+      "target": "56632540200"
+    },
+    {
+      "value": 1,
+      "title": "1 collaborations",
+      "source": "9039137600",
+      "target": "56303677700"
+    },
+    {
+      "value": 6,
+      "title": "6 collaborations",
+      "source": "9039137600",
+      "target": "6507499895"
+    },
+    {
+      "value": 3,
+      "title": "3 collaborations",
+      "source": "6701331312",
+      "target": "56632540200"
+    },
+    {
+      "value": 23,
+      "title": "23 collaborations",
+      "source": "57191042663",
+      "target": "57203392311"
+    },
+    {
+      "value": 7,
+      "title": "7 collaborations",
+      "source": "57191042663",
+      "target": "10140344600"
+    },
+    {
+      "value": 2,
+      "title": "2 collaborations",
+      "source": "53164878000",
+      "target": "56303677700"
+    },
+    {
+      "value": 4,
+      "title": "4 collaborations",
+      "source": "56242036400",
+      "target": "56303677700"
+    },
+    {
+      "value": 2,
+      "title": "2 collaborations",
+      "source": "10140344600",
+      "target": "57203392311"
+    }
+  ]
+}
