@@ -64,7 +64,7 @@
 
     \subsection{Identificazione e consolidamento degli autori }
     Successivamente, analizzando i metadati delle pubblicazioni recuperate, sono stati estratti e consolidati gli identificativi univoci (\textit{Author IDs}) dei ricercatori.
-    Questa fase ha richiesto un'attenzione particolare per risolvere le ambiguità. Sebbene per la maggior parte dei ricercatori l'associazione sia stata automatica filtrando per l'affiliazione "Università degli Studi di Udine", per alcuni profili è stato necessario un intervento manuale.
+    Questa fase ha richiesto un'attenzione particolare per risolvere le ambiguità. Sebbene per la maggior parte dei ricercatori l'associazione sia stata automatica filtrando per l'affiliazione ``Università degli Studi di Udine'', per alcuni profili è stato necessario un intervento manuale.
 
     Un caso emblematico è stato quello di Giorgio Brajnik, le cui pubblicazioni su Scopus risultano sotto l'affiliazione \textit{Interaction Design Solutions Srl} anziché sotto l'ateneo udinese. Per questi casi, gli \textit{Author IDs} sono stati recuperati e verificati manualmente per garantire che le loro pubblicazioni venissero correttamente incluse nel grafo del dipartimento.
 
@@ -80,7 +80,7 @@
     
     \subsubsection{Proprietà globali e metriche di centralità}
 
-    L'analisi topologica del grafo rivela una struttura fortemente coesa. La rete presenta una densità pari a $0.073$, un valore fisiologico per le reti di collaborazione scientifica che tendono a essere sparse. Tuttavia, il dato più significativo è la connettività: circa il \textbf{95.5\%} dei ricercatori (63 su 66) appartiene alla \textit{Giant Component}. Questo dimostra l'esistenza di un solido "core" collaborativo che unisce quasi la totalità del dipartimento, garantendo che le informazioni e le competenze possano fluire trasversalmente tra le diverse aree disciplinari (vedi Figura~\ref{fig:subject_coauthorship_graph}).
+    L'analisi topologica del grafo rivela una struttura fortemente coesa. La rete presenta una densità pari a $0.073$, un valore fisiologico per le reti di collaborazione scientifica che tendono a essere sparse. Tuttavia, il dato più significativo è la connettività: circa il \textbf{95.5\%} dei ricercatori (63 su 66) appartiene alla \textit{Giant Component}. Questo dimostra l'esistenza di un solido  ``core'' collaborativo che unisce quasi la totalità del dipartimento, garantendo che le informazioni e le competenze possano fluire trasversalmente tra le diverse aree disciplinari (vedi Figura~\ref{fig:subject_coauthorship_graph}).
 
     \begin{figure}[htbp]
         \centering
@@ -94,7 +94,7 @@
     \begin{itemize}
         \item \textbf{Degree centrality (hubs):} Misura il numero di collaboratori diretti. I risultati evidenziano come l'area di Informatica tenda a formare i gruppi più numerosi. Il ricercatore più connesso è \textbf{Gian Luca Foresti} ($d=19$), seguito da \textbf{Ivan Scagnetto} ($d=14$).
         
-        \item \textbf{Betweenness centrality (bridges):} Misura la capacità di fare da "ponte" tra gruppi diversi. Un'alta betweenness indica che il ricercatore è cruciale per la coesione della rete. È interessante notare come ricercatori quali \textbf{Marino Miculan} e \textbf{Carla Piazza}, pur non avendo il massimo grado, mostrino un'alta betweenness (rispettivamente $0.169$ e $0.164$), agendo come connettori strategici tra sottogruppi che altrimenti rischierebbero l'isolamento.
+        \item \textbf{Betweenness centrality (bridges):} Misura la capacità di fare da ``ponte'' tra gruppi diversi. Un'alta betweenness indica che il ricercatore è cruciale per la coesione della rete. È interessante notare come ricercatori quali \textbf{Marino Miculan} e \textbf{Carla Piazza}, pur non avendo il massimo grado, mostrino un'alta betweenness (rispettivamente $0.169$ e $0.164$), agendo come connettori strategici tra sottogruppi che altrimenti rischierebbero l'isolamento.
     \end{itemize}
 
     La Tabella~\ref{tab:centrality} riassume i ricercatori più influenti per entrambe le metriche. Infine, i valori elevati di \textbf{Closeness Centrality} riscontrati confermano la natura \textit{Small World} della rete: grazie alla presenza di questi hub e connettori, la distanza media tra due ricercatori qualsiasi rimane molto contenuta ($\approx 3.16$ passi).
@@ -122,7 +122,7 @@
     L'analisi ha rilevato la presenza di \textbf{3 comunità distinte} (Figura~\ref{fig:community_coauthorship_graph}): 
     \begin{itemize}
         \item Comunità principale (56 nodi): raggruppa la maggioranza dei ricercatori attivi. La presenza di un'unica componente così vasta suggerisce un forte core collaborativo all'interno del dipartimento, indicando che le collaborazioni tendono a diffondersi attraverso le diverse aree disciplinari piuttosto che rimanere confinate in piccoli gruppi chiusi.
-        \item Comunità minori (7 e 3 nodi): rappresentano gruppi di ricerca più piccoli, strutturalmente separati dal nucleo principale. Questi potrebbero rappresentare gruppi di ricerca focalizzati su tematiche di nicchia o collaborazioni recenti che non hanno ancora stabilito "ponti" con il resto del dipartimento.
+        \item Comunità minori (7 e 3 nodi): rappresentano gruppi di ricerca più piccoli, strutturalmente separati dal nucleo principale. Questi potrebbero rappresentare gruppi di ricerca focalizzati su tematiche di nicchia o collaborazioni recenti che non hanno ancora stabilito ``ponti'' con il resto del dipartimento.
     \end{itemize}
     \begin{figure}[!h]
         \centering
