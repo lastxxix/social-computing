@@ -47,34 +47,35 @@
     \newpage
     \section{Introduzione}
 
-    Il presente elaborato illustra i risultati dell'analisi condotta sulle dinamiche di collaborazione scientifica all'interno del \textbf{Dipartimento di Matematica, Informatica e Fisica (DMIF)} dell'Università degli Studi di Udine.
+    Il presente elaborato illustra i risultati dell'analisi condotta sulle dinamiche di collaborazione scientifica all'interno del \textbf{Dipartimento di Scienze Matematiche, Informatiche e Fisiche (DMIF)} dell'Università degli Studi di Udine.
     L'obiettivo del progetto è applicare le metodologie e le metriche studiate nel corso di \textit{Social Computing} per esplorare la struttura sociale sottostante la produzione accademica.
 
     \section{Obiettivi dell'analisi}
     TODO:
 
     \section{Raccolta dati}
-    La costruzione del dataset necessario per l'analisi bibliometrica ha seguito un processo sequenziale suddiviso in quattro fasi principali: identificazione degli afferenti, recupero dei profili Scopus, estrazione delle pubblicazioni e pulizia dei dati.
+    La costruzione del dataset necessario per l'analisi bibliometrica ha seguito un processo sequenziale suddiviso in quattro fasi principali: identificazione degli afferenti, estrazione delle pubblicazioni, recupero dei profili Scopus e pulizia dei dati.
     \subsection{Identificazione degli afferenti}
-    Il primo passo è consistito nel censire i ricercatori e i professori attualmente afferenti al dipartimento. Poichè non era disponibile un elenco strutturato a priori, è stato sviluppato uno \textit{scraper} web mirato per estrarre informazioni anagrafiche direttamente dalla pagina ufficiale del personale docente e ricercatore del DMIF.
+    Il primo passo è consistito nel censire i ricercatori e i professori attualmente afferenti al dipartimento. Poichè non era disponibile un elenco strutturato a priori, è stato sviluppato uno \textit{scraper} web con lo scopo di estrarre informazioni anagrafiche direttamente dalla pagina ufficiale del personale docente e ricercatore del DMIF.
 
     \subsection{Ricerca ed estrazione delle pubblicazioni}
-    A partire dalla lista dei nominativi estratti, è stata effettuata una ricerca su Scopus per recuperare lo storico delle pubblicazioni scientifiche.
+    A partire dalla lista dei nominativi estratti, è stata effettuata una ricerca tramite le API di Scopus per recuperare lo storico delle pubblicazioni scientifiche.
     Per ogni nominativo è stata lanciata una query per ottenere i documenti associati, scaricando per ciascuno i metadati essenziali: titolo, data, abstract, lista dei co-autori, affiliazioni e numero di citazioni.
 
     \subsection{Identificazione e consolidamento degli autori }
     Successivamente, analizzando i metadati delle pubblicazioni recuperate, sono stati estratti e consolidati gli identificativi univoci (\textit{Author IDs}) dei ricercatori.
     Questa fase ha richiesto un'attenzione particolare per risolvere le ambiguità. Sebbene per la maggior parte dei ricercatori l'associazione sia stata automatica filtrando per l'affiliazione ``Università degli Studi di Udine'', per alcuni profili è stato necessario un intervento manuale.
 
-    Un caso emblematico è stato quello di Giorgio Brajnik, le cui pubblicazioni su Scopus risultano sotto l'affiliazione \textit{Interaction Design Solutions Srl} anziché sotto l'ateneo udinese. Per questi casi, gli \textit{Author IDs} sono stati recuperati e verificati manualmente per garantire che le loro pubblicazioni venissero correttamente incluse nel grafo del dipartimento.
+    Un caso emblematico è stato quello del Prof. Giorgio Brajnik, le cui pubblicazioni su Scopus risultano sotto l'affiliazione \textit{Interaction Design Solutions Srl} anziché sotto l'ateneo udinese. Per questi casi, gli \textit{Author IDs} sono stati recuperati e verificati manualmente per garantire che le loro pubblicazioni venissero correttamente incluse nel grafo del dipartimento.
 
     \subsection{Pulizia e consolidamento del dataset}
-    I dati raccolti sono stati infine normalizzati e puliti (rimozione duplicati, standardizzazione date e Macro-aree) ed esportati nei file definitivi \texttt{authors.parquet} e \texttt{publications.parquet}.
+    I dati raccolti sono stati infine normalizzati e puliti (rimozione duplicati, standardizzazione di date e macro-aree di ricerca) ed esportati nei file definitivi \texttt{authors.parquet} e \texttt{publications.parquet}.
 
     \newpage
     \section{Analisi e risultati}
     \subsection{Collaborazioni interne al DMIF}
-    Il grafo di co-authorship è stato costruito modellando i ricercatori afferenti al DMIF come nodi e le pubblicazioni condivise come archi non orientati.
+    Il grafo di co-authorship è costituito da nodi che rappresentano i ricercatori afferenti al DMIF, la dimensione dei nodi è direttamente proporzionale al numero di pubblicazioni del ricercatore.
+    I nodi sono connessi da archi non orientati che indicano la presenza di almeno una pubblicazione in co-authorship tra i due ricercatori collegati, il peso e lo spessore dell'arco sono proporzionali al numero di pubblicazioni condivise.
     In fase di pre-elaborazione dei dati, è stata effettuata un'operazione di filtraggio per escludere i ricercatori che non presentavano collaborazioni interne al dipartimento. Nello specifico, sono stati rimossi \textbf{22 nodi isolati} (grado $d=0$), portando la rete finale a una dimensione di \textbf{66} nodi e \textbf{156} archi.
     Questa scelta metodologica ci ha permesso di calcolare le metriche esclusivamente sulla porzione attiva della rete sociale, evitando distorsioni.
     
@@ -85,7 +86,7 @@
     \begin{figure}[htbp]
         \centering
         \includegraphics[width=0.9\textwidth]{img/subject_based_coauthorship.png}
-        \caption{Grafo delle collaborazioni interne. I nodi sono colorati per Macro-Area (Informatica, Matematica, Fisica) e dimensionati in base al numero di pubblicazioni.}
+        \caption{Grafo delle collaborazioni interne al DMIF. I nodi sono colorati per macro-area.}
         \label{fig:subject_coauthorship_graph}
     \end{figure}
 
@@ -117,6 +118,17 @@
     \end{table}
     \newpage
     \subsubsection{Analisi delle comunità}
+    BOZZA SECONDO LUCA Zorzi\\
+    Al fine di identificare gruppi di ricerca coesi all'interno del dipartimento, è stata condotta un'analisi delle comunità utilizzando l'algoritmo di Girvan-Newman.
+    Questo algoritmo lavora rimuovendo progressivamente gli archi con la più alta betweenness, isolando così le comunità naturali del grafo.
+    L'analisi ha rilevato la presenza di \textbf{3 comunità distinte} (Figura~\ref{fig:community_coauthorship_graph}): 
+    \begin{itemize}
+        \item Comunità principale (viola): raggruppa la maggioranza dei ricercatori attivi (56 nodi). Questa comunità raggruppa ricercatori da vari campi disciplinari, più precisamente tutti i ricercatori di informatica e sociologia sono inclusi in questa comunità, insieme ad alcuni di fisica e matematica.
+        \item Comunità matematica (verde): questa comunità è composta da 7 ricercatori, tutti di matematica, solamente due esponenti di questa comunità collaborano con ricercatori esterni al gruppo.
+        \item Comunità fisica (magenta): questa comunità è composta da 3 ricercatori esclusivamente di fisica, è totalmente isolata in quanto nessuno dei componenti collabora con ricercatori esterni al gruppo. Inoltre i nodi di questa comunità risultano essere molto prolifici in termini di pubblicazioni e di collaborazioni tra di loro.
+    \end{itemize}
+    
+    
     Per indagare la struttura mesoscopica della rete e verificare l'esistenza di gruppi di ricerca coesi, è stato applicato l'algoritmo di Girvan-Newman. Questo algoritmo lavora rimuovendo progressivamente gli archi con la più alta betweenness, isolando così le comunità naturali del grafo.
 
     L'analisi ha rilevato la presenza di \textbf{3 comunità distinte} (Figura~\ref{fig:community_coauthorship_graph}): 
@@ -127,7 +139,7 @@
     \begin{figure}[!h]
         \centering
         \includegraphics[width=0.9\textwidth]{img/community_based_coauthorship.png}
-        \caption{Grafo di co-authorship del DMIF. I nodi sono colorati in base alla Macro-Area di appartenenza. La dimensione del nodo è proporzionale al numero di pubblicazioni.}
+        \caption{Grafo di co-authorship del DMIF. I nodi sono colorati per comunità.}
         \label{fig:community_coauthorship_graph}
     \end{figure}
 \end{document}
