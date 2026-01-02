@@ -76,7 +76,6 @@
     \subsection{Collaborazioni interne al DMIF}
     Il grafo di co-authorship è costituito da nodi che rappresentano i ricercatori afferenti al DMIF, la dimensione dei nodi è direttamente proporzionale al numero di pubblicazioni del ricercatore.
     I nodi sono connessi da archi non orientati che indicano la presenza di almeno una pubblicazione in co-authorship tra i due ricercatori. Il peso e lo spessore dell'arco sono proporzionali al numero di pubblicazioni condivise.
-
     In fase di pre-elaborazione dei dati, è stata effettuata un'operazione di filtraggio per escludere i ricercatori che non presentavano collaborazioni interne al dipartimento. Nello specifico, sono stati rimossi 22 nodi isolati (grado $d=0$), portando la rete finale a una dimensione di 66 nodi e 156 archi.
     Questa scelta metodologica ci ha permesso di calcolare le metriche esclusivamente sulla porzione attiva della rete sociale, evitando distorsioni.
     
@@ -92,11 +91,9 @@
         \caption{Grafo delle collaborazioni interne al DMIF. I nodi sono colorati per macro-area.}
         \label{fig:subject_coauthorship_graph}
     \end{figure}
-
+    
     Approfondendo l'analisi a livello locale, al fine di individuare i nodi chiave che sostengono la struttura della rete, sono state considerate diverse metriche di centralità. In primo luogo, la \textbf{degree centrality}, che misura il numero di collaborazioni dirette di ciascun ricercatore, consente di identificare gli hub della rete, evidenziando la presenza di nodi particolarmente connessi.
-
     Un ruolo complementare ma altrettanto rilevante emerge dall'analisi della \textbf{betweenness centrality}, indicatore della capacità di un nodo di fungere da ponte tra gruppi differenti. Valori elevati di questa metrica segnalano una posizione strategica per la coesione complessiva della rete, in quanto tali nodi facilitano il flusso di informazioni tra sottogruppi altrimenti debolmente interconnessi.
-
     Infine, l'analisi della \textbf{closeness centrality}, che misura la distanza media di un nodo da tutti gli altri, fornisce un'ulteriore conferma della struttura complessiva della rete.
 
     \begin{table}[htbp]
@@ -119,14 +116,14 @@
         \label{tab:centrality}
     \end{table}
 
-    La Tabella~\ref{tab:centrality} mostra una marcata sovrapposizione tra i ricercatori più rilevanti secondo le diverse metriche di centralità, evidenziando l'esistenza di nodi che ricoprono ruoli chiave su più livelli strutturali della rete. In particolare, Gian Luca Foresti emerge come nodo dominante, risultando primo sia per degree, sia per betweenness, sia per closeness centrality. Ciò indica non solo un elevato numero di collaborazioni dirette, ma anche una posizione strategica nel collegare sottogruppi distinti e una distanza media ridotta rispetto al resto della rete.
-
+    La Tabella~\ref{tab:centrality} mostra una marcata sovrapposizione tra i ricercatori più rilevanti secondo le diverse metriche di centralità, evidenziando l'esistenza di nodi che ricoprono ruoli chiave su più livelli strutturali della rete. 
+    
+    In particolare, Gian Luca Foresti emerge come nodo dominante, risultando primo sia per degree, sia per betweenness, sia per closeness centrality. Ciò indica non solo un elevato numero di collaborazioni dirette, ma anche una posizione strategica nel collegare sottogruppi distinti e una distanza media ridotta rispetto al resto della rete.
     Altri ricercatori, quali Marino Miculan, Angelo Montanari e Carla Piazza, presentano valori elevati di betweenness e closeness pur non figurando sempre tra i nodi con grado massimo. Questo suggerisce che la loro importanza non derivi tanto dal numero di collaborazioni, quanto dalla loro collocazione strutturale, che consente di mantenere connessi diversi sottogruppi e di ridurre le distanze globali all'interno della rete.
     
     \subsubsection{Distribuzione dei gradi e reti scale-free}
 
     Per comprendere la topologia della rete, è stata analizzata la distribuzione dei gradi $P(k)$, definita come la probabilità che un nodo scelto a caso abbia esattamente $k$ connessioni (collaboratori). La distribuzione dei gradi rappresenta uno strumento fondamentale per caratterizzare la struttura globale della rete e per individuare eventuali eterogeneità nella connettività dei nodi.
-
     Il grafico della distribuzione dei gradi (Figura \ref{fig:degree_distribution}) evidenzia un andamento fortemente asimmetrico, con una concentrazione di nodi a basso grado e una coda lunga che indica la presenza di pochi nodi altamente connessi (hub).
 
     \begin{figure}[!h]
@@ -140,7 +137,6 @@
     \begin{equation}
         P(k) \sim k^{-\gamma}.
     \end{equation}
-    
     Per verificare rigorosamente l'ipotesi che la rete segua una legge di potenza (\textit{power law}) del tipo $P(k) \sim k^{-\alpha}$, abbiamo utilizzato il metodo della massima verosimiglianza (MLE) tramite il pacchetto \texttt{powerlaw}\footnote{\url{https://github.com/jeffalstott/powerlaw}}.
     L'analisi ha identificato un cutoff ottimale a $x_{min} = 5$. Per i gradi superiori a questa soglia, la distribuzione è descritta da un esponente di scaling:
     \begin{equation}
@@ -154,23 +150,19 @@
     \subsubsection{Verifica della small-worldness}
     
     Al fine di verificare se la rete presenti proprietà di tipo \textit{small-world}, è stata condotta un' analisi sulla componente gigante del grafo, composta da $N=63$ nodi e $M=153$ archi, con un grado medio pari a $\langle k \rangle = 4.86$. Per la rete reale sono stati calcolati il coefficiente di clustering medio $C_{real} = 0.4547$ e la lunghezza media dei cammini minimi $L_{real} = 3.1603$.
-    
     Per validare statisticamente questi risultati, è stato utilizzato un modello nullo di confronto. Sono stati generati $n=100$ grafi casuali equivalenti (modello Erdős-Rényi) aventi lo stesso numero di nodi e la stessa densità di archi della componente gigante. I valori medi ottenuti dalle simulazioni sono:
     \begin{itemize}
         \item Coefficiente di clustering random: $C_{rand} \approx 0.0746$
         \item Cammino medio random: $L_{rand} \approx 2.7449$
     \end{itemize}
-    
     Secondo la teoria di Watts e Strogatz, una rete è definita \textit{small-world} se soddisfa contemporaneamente le condizioni $C_{real} \gg C_{rand}$ e $L_{real} \approx L_{rand}$. 
     
     Nel nostro caso, osserviamo che il clustering reale è significativamente superiore a quello casuale (di un fattore $\approx 6$), mentre la lunghezza media dei cammini rimane comparabile a quella del grafo random.
-    
     A conferma di ciò, è stato calcolato il coefficiente di \textit{small-worldness} $\sigma$:
     
     \begin{equation}
         \sigma = \frac{C_{real} / C_{rand}}{L_{real} / L_{rand}} = 5.29
     \end{equation}
-    
     Poiché $\sigma > 1$, possiamo concludere che la rete di collaborazione del DMIF presenta forti caratteristiche di \textit{small-world}: essa manifesta un'alta aggregazione locale (i ricercatori tendono a formare gruppi coesi) mantenendo però un'elevata efficienza globale nella trasmissione delle informazioni, grazie alla presenza di ponti interdisciplinari che connettono cluster distanti.
 
     \newpage
@@ -199,7 +191,6 @@
 
     Questo valore indica una moderata ma significativa omofilia disciplinare. Il segno positivo del coefficiente conferma che i ricercatori mostrano una marcata propensione a collaborare con colleghi appartenenti alla stessa macro area, piuttosto che con ricercatori di ambiti differenti. In altri termini, la probabilità di osservare collaborazioni intra-area risulta sensibilmente superiore a quella attesa in un contesto privo di preferenze disciplinari.
     Tuttavia, il valore è distante da 1 (che indicherebbe una segregazione perfetta), suggerendo la presenza di collaborazioni interdisciplinari.
-
     Per analizzare nel dettaglio queste interazioni, abbiamo calcolato la \textit{Mixing Matrix}, visualizzata sotto forma di heatmap in Figura \ref{fig:mixing_matrix}. Ogni cella $(i, j)$ della matrice rappresenta la frazione degli archi totali della rete che collegano un nodo dell'area $i$ a un nodo dell'area $j$.
 
     \begin{figure}[!h]
