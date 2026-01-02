@@ -127,11 +127,11 @@
 
     Per comprendere la topologia della rete, è stata analizzata la distribuzione dei gradi $P(k)$, definita come la probabilità che un nodo scelto a caso abbia esattamente $k$ connessioni (collaboratori). La distribuzione dei gradi rappresenta uno strumento fondamentale per caratterizzare la struttura globale della rete e per individuare eventuali eterogeneità nella connettività dei nodi.
 
-    Il grafico della distribuzione dei gradi evidenzia una distribuzione fortemente asimmetrica, con una concentrazione di nodi a basso grado e una coda lunga che indica la presenza di pochi nodi altamente connessi. Tale comportamento è tipico delle reti reali e, in particolare, delle reti di collaborazione scientifica, nelle quali coesistono molti nodi periferici e un numero limitato di nodi con un ruolo strutturalmente centrale.
+    Il grafico della distribuzione dei gradi (Figura \ref{fig:degree_distribution}) evidenzia un andamento fortemente asimmetrico, con una concentrazione di nodi a basso grado e una coda lunga che indica la presenza di pochi nodi altamente connessi (hub).
 
     \begin{figure}[!h]
         \centering
-        \includegraphics[width=0.8\linewidth]{img/degree_distribution.png}
+        \includegraphics[width=0.9\linewidth]{img/degree_distribution.png}
         \caption{Distribuzione dei gradi della rete. }
         \label{fig:degree_distribution}
     \end{figure}
@@ -141,7 +141,15 @@
         P(k) \sim k^{-\gamma}.
     \end{equation}
     
-    Questo tipo di comportamento è caratteristico delle cosiddette reti \textit{scale-free}, nelle quali la probabilità di osservare nodi con grado elevato decresce lentamente secondo una legge di potenza. Sebbene l'osservazione di un andamento lineare in scala log--log non sia sufficiente per affermare in modo definitivo la natura scale-free della rete, i risultati ottenuti suggeriscono una distribuzione della connettività non uniforme e la presenza di nodi hub che contribuiscono in maniera significativa alla struttura complessiva della rete.
+    Per verificare rigorosamente l'ipotesi che la rete segua una legge di potenza (\textit{power law}) del tipo $P(k) \sim k^{-\alpha}$, abbiamo utilizzato il metodo della massima verosimiglianza (MLE) tramite il pacchetto \texttt{powerlaw}\footnote{\url{https://github.com/jeffalstott/powerlaw}}.
+    L'analisi ha identificato un cutoff ottimale a $x_{min} = 5$. Per i gradi superiori a questa soglia, la distribuzione è descritta da un esponente di scaling:
+    \begin{equation}
+        \alpha = 3.27 \quad (\pm 0.41)
+    \end{equation}
+    Sebbene questo valore rientri nel range tipico delle reti sociali ($2 < \alpha < 4$), i test statistici di confronto suggeriscono cautela nell'attribuire alla rete una natura puramente \textit{scale-free}.
+    Il confronto con la distribuzione esponenziale ha restituito un rapporto $R = -0.10$ con un $p$-value di $0.92$, mentre il confronto con la log-normale ha prodotto un $p$-value di $0.49$. 
+
+    L'elevato $p$-value indica che, data la dimensione contenuta della rete, non vi è evidenza statistica sufficiente per scartare i modelli alternativi in favore della legge di potenza. In conclusione, pur non potendo definire la rete univocamente come scale-free, l'analisi conferma la sua struttura fortemente eterogenea (\textit{heavy-tailed}), caratterizzata dalla coesistenza di molti nodi periferici e un nucleo ristretto di hub strutturali.
 
     \subsubsection{Verifica della small-worldness}
     
@@ -190,13 +198,17 @@
     \end{equation}
 
     Questo valore indica una moderata ma significativa omofilia disciplinare. Il segno positivo del coefficiente conferma che i ricercatori mostrano una marcata propensione a collaborare con colleghi appartenenti alla stessa macro area, piuttosto che con ricercatori di ambiti differenti. In altri termini, la probabilità di osservare collaborazioni intra-area risulta sensibilmente superiore a quella attesa in un contesto privo di preferenze disciplinari.
+    Tuttavia, il valore è distante da 1 (che indicherebbe una segregazione perfetta), suggerendo la presenza di collaborazioni interdisciplinari.
 
-    Tale risultato è coerente con la struttura a comunità emersa e trova ulteriore conferma nella mixing matrix per macro area, in cui i valori lungo la diagonale risultano nettamente predominanti. Allo stesso tempo, la presenza di collegamenti non trascurabili tra alcune aree affini suggerisce che l'organizzazione della rete non sia rigidamente compartimentata, ma presenti un livello controllato di interdisciplinarità, compatibile con il contesto delle collaborazioni scientifiche.
+    Per analizzare nel dettaglio queste interazioni, abbiamo calcolato la \textit{Mixing Matrix}, visualizzata sotto forma di heatmap in Figura \ref{fig:mixing_matrix}. Ogni cella $(i, j)$ della matrice rappresenta la frazione degli archi totali della rete che collegano un nodo dell'area $i$ a un nodo dell'area $j$.
 
     \begin{figure}[!h]
         \centering
-        \includegraphics[width=0.7\textwidth]{img/assortativity_matrix.png}
-        \caption{Matrice di assortatività}
-        \label{fig:assortativity_matrix}
+        \includegraphics[width=0.7\textwidth]{img/mixing_matrix.png}
+        \caption{Mixing matrix}
+        \label{fig:mixing_matrix}
     \end{figure}
+
+    Dall'analisi della matrice emerge chiaramente una forte coesione interna, testimoniata dalla concentrazione dei valori massimi lungo la diagonale principale (soprattutto per l'area INFO), segno che la produzione scientifica rimane prevalentemente intra-settoriale. Tuttavia, tale omofilia non preclude forme di interdisciplinarità selettiva: i valori extra-diagonali rivelano infatti specifici "ponti" di collaborazione, particolarmente attivi tra l'area informatica, ingegneristica e quella matematica. Al contrario, il settore della fisica appare più isolato, tendendo a formare cluster chiusi.
+
 \end{document}
