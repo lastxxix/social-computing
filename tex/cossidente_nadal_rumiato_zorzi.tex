@@ -47,8 +47,8 @@
     \newpage
     \section{Introduzione}
 
-    Il presente elaborato illustra i risultati dell'analisi condotta sulle dinamiche di collaborazione scientifica all'interno del \textbf{Dipartimento di Scienze Matematiche, Informatiche e Fisiche (DMIF)} dell'Università degli Studi di Udine.
-    L'obiettivo del progetto è applicare le metodologie e le metriche studiate nel corso di \textit{Social Computing} per esplorare la struttura sociale sottostante la produzione accademica.
+    Il presente elaborato illustra i risultati dell'analisi condotta sulle dinamiche di collaborazione scientifica all'interno del Dipartimento di Scienze Matematiche, Informatiche e Fisiche (DMIF) dell'Università degli Studi di Udine.
+    L'obiettivo del progetto è applicare le metodologie e le metriche studiate nel corso di Social Computing per esplorare la struttura sociale sottostante la produzione accademica.
 
     \section{Obiettivi dell'analisi}
     TODO:
@@ -56,19 +56,20 @@
     \section{Raccolta dati}
     La costruzione del dataset necessario per l'analisi bibliometrica ha seguito un processo sequenziale suddiviso in quattro fasi principali: identificazione degli afferenti, estrazione delle pubblicazioni, recupero dei profili Scopus e pulizia dei dati.
     \subsection{Identificazione degli afferenti}
-    Il primo passo è consistito nel censire i ricercatori e i professori attualmente afferenti al dipartimento. Poichè non era disponibile un elenco strutturato a priori, è stato sviluppato uno \textit{scraper} web con lo scopo di estrarre informazioni anagrafiche direttamente dalla pagina ufficiale del personale docente e ricercatore del DMIF.
+    Il primo passo è consistito nel censire i ricercatori e i professori attualmente afferenti al dipartimento. Poichè non era disponibile un elenco strutturato a priori, è stato sviluppato uno \textit{scraper web} con lo scopo di estrarre informazioni anagrafiche direttamente dalla pagina ufficiale\footnote{\url{https://tinyurl.com/dmif-staff}} del personale docente e ricercatore del DMIF.
 
     \subsection{Ricerca ed estrazione delle pubblicazioni}
     A partire dalla lista dei nominativi estratti, è stata effettuata una ricerca tramite le API di Scopus per recuperare lo storico delle pubblicazioni scientifiche.
     Per ogni nominativo è stata lanciata una query per ottenere i documenti associati, scaricando per ciascuno i metadati essenziali: titolo, data, abstract, lista dei co-autori, affiliazioni e numero di citazioni.
 
     \subsection{Identificazione e consolidamento degli autori }
-    Successivamente, analizzando i metadati delle pubblicazioni recuperate, sono stati estratti e consolidati gli identificativi univoci (\textit{Author IDs}) dei ricercatori.
+    Successivamente, analizzando i metadati delle pubblicazioni recuperate, sono stati estratti e consolidati gli identificativi univoci dei ricercatori.
     Questa fase ha richiesto un'attenzione particolare per risolvere le ambiguità. Sebbene per la maggior parte dei ricercatori l'associazione sia stata automatica filtrando per l'affiliazione ``Università degli Studi di Udine'', per alcuni profili è stato necessario un intervento manuale.
 
-    Un caso emblematico è stato quello del Prof. Giorgio Brajnik, le cui pubblicazioni su Scopus risultano sotto l'affiliazione \textit{Interaction Design Solutions Srl} anziché \textit{Università degli Studi di Udine}. Per questi casi, gli \textit{Author IDs} sono stati recuperati e verificati manualmente per garantire che le loro pubblicazioni venissero correttamente incluse nel grafo del dipartimento.
+    Un caso emblematico è stato quello del Prof. Giorgio Brajnik, le cui pubblicazioni su Scopus risultano sotto l'affiliazione ``Interaction Design Solutions Srl'' anziché ``Università degli Studi di Udine''. Per questi casi, gli identificativi dei ricercatori sono stati recuperati e verificati manualmente per garantire che le loro pubblicazioni venissero correttamente incluse nel grafo del dipartimento.
 
-    \subsection{Pulizia e consolidamento del dataset}
+    Un'ulteriore problematica emersa in questa fase è stata la presenza di molteplici identificativi riferiti allo stesso ricercatore. Il problema è stato risolto confrontando nomi e affiliazioni e sostituendo sistematicamente gli identificativi ridondanti con un unico codice, mantenendo il primo come riferimento.
+    \subsection{Pulizia e salvataggio del dataset}
     I dati raccolti sono stati infine normalizzati e puliti (rimozione duplicati, standardizzazione di date e macro-aree di ricerca) ed esportati nei file definitivi \texttt{authors.parquet} e \texttt{publications.parquet}.
 
     \newpage
@@ -80,12 +81,11 @@
     Questa scelta metodologica ci ha permesso di calcolare le metriche esclusivamente sulla porzione attiva della rete sociale, evitando distorsioni.
     
     \subsubsection{Proprietà globali e metriche di centralità}
-
-    L'analisi del grafo rivela una struttura fortemente coesa. 
+ 
     La rete mostra una densità pari a 0.073, valore coerente con la natura delle reti di collaborazione scientifica, tipicamente caratterizzate da una struttura sparsa.
-    Tuttavia, il dato più significativo è la connettività: 95.5\% dei ricercatori (63 su 66) appartiene alla \textit{Giant Component}. Questo dimostra l'esistenza di un solido  ``core'' collaborativo che unisce quasi la totalità degli autori considerati, garantendo che le informazioni e le competenze possano fluire trasversalmente tra le diverse aree disciplinari.
+    Tuttavia, il dato più significativo è la connettività: il 95.5\% dei ricercatori (63 su 66) appartiene alla \textit{Giant Component}. Questo dimostra l'esistenza di un solido  ``core'' collaborativo che unisce quasi la totalità degli autori considerati, garantendo che le informazioni e le competenze possano fluire trasversalmente tra le diverse aree disciplinari.
 
-    \begin{figure}[htbp]
+    \begin{figure}[!h]
         \centering
         \includegraphics[width=0.9\textwidth]{img/subject_based_coauthorship.png}
         \caption{Grafo delle collaborazioni interne al DMIF. I nodi sono colorati per macro-area.}
@@ -96,7 +96,7 @@
     Un ruolo complementare ma altrettanto rilevante emerge dall'analisi della \textbf{betweenness centrality}, indicatore della capacità di un nodo di fungere da ponte tra gruppi differenti. Valori elevati di questa metrica segnalano una posizione strategica per la coesione complessiva della rete, in quanto tali nodi facilitano il flusso di informazioni tra sottogruppi altrimenti debolmente interconnessi.
     Infine, l'analisi della \textbf{closeness centrality}, che misura la distanza media di un nodo da tutti gli altri, fornisce un'ulteriore conferma della struttura complessiva della rete.
 
-    \begin{table}[htbp]
+    \begin{table}[!h]
         \centering 
         \begin{tabular}{l|lc|lc|lc}
             \hline
@@ -119,49 +119,50 @@
     La Tabella~\ref{tab:centrality} mostra una marcata sovrapposizione tra i ricercatori più rilevanti secondo le diverse metriche di centralità, evidenziando l'esistenza di nodi che ricoprono ruoli chiave su più livelli strutturali della rete. 
     
     In particolare, Gian Luca Foresti emerge come nodo dominante, risultando primo sia per degree, sia per betweenness, sia per closeness centrality. Ciò indica non solo un elevato numero di collaborazioni dirette, ma anche una posizione strategica nel collegare sottogruppi distinti e una distanza media ridotta rispetto al resto della rete.
-    Altri ricercatori, quali Marino Miculan, Angelo Montanari e Carla Piazza, presentano valori elevati di betweenness e closeness pur non figurando sempre tra i nodi con grado massimo. Questo suggerisce che la loro importanza non derivi tanto dal numero di collaborazioni, quanto dalla loro collocazione strutturale, che consente di mantenere connessi diversi sottogruppi e di ridurre le distanze globali all'interno della rete.
+    Altri ricercatori, quali Carla Piazza e Giuseppe Serra, presentano valori elevati di betweenness e closeness pur non figurando tra i nodi con grado massimo. 
+    Questo suggerisce che la loro importanza non derivi tanto dal numero di collaborazioni, quanto dalla loro collocazione strutturale, che consente di mantenere connessi diversi sottogruppi e di ridurre le distanze globali all'interno della rete.
     
     \subsubsection{Distribuzione dei gradi e reti scale-free}
 
-    Per comprendere la topologia della rete, è stata analizzata la distribuzione dei gradi $P(k)$, definita come la probabilità che un nodo scelto a caso abbia esattamente $k$ connessioni (collaboratori). La distribuzione dei gradi rappresenta uno strumento fondamentale per caratterizzare la struttura globale della rete e per individuare eventuali eterogeneità nella connettività dei nodi.
+    Per comprendere la topologia della rete, è stata analizzata la distribuzione dei gradi $P(k)$, definita come la probabilità che un nodo scelto a caso abbia esattamente $k$ connessioni (collaboratori). La distribuzione dei gradi rappresenta uno strumento fondamentale per caratterizzare la struttura globale della rete.
     Il grafico della distribuzione dei gradi (Figura \ref{fig:degree_distribution}) evidenzia un andamento fortemente asimmetrico, con una concentrazione di nodi a basso grado e una coda lunga che indica la presenza di pochi nodi altamente connessi (hub).
 
     \begin{figure}[!h]
         \centering
         \includegraphics[width=0.9\linewidth]{img/degree_distribution.png}
-        \caption{Distribuzione dei gradi della rete. }
+        \caption{Analisi della distribuzione dei gradi. \textbf{Sinistra:} Istogramma delle frequenze su scala lineare. \textbf{Destra:} Distribuzione di probabilità su scala doppio-logaritmica (log-log).}
         \label{fig:degree_distribution}
     \end{figure}
 
-    L'analisi della distribuzione in scala logaritmica mostra un andamento decrescente che, su un intervallo limitato di valori di $k$, risulta compatibile con una legge di potenza (\textit{power law}), esprimibile come
+    L'analisi della distribuzione in scala logaritmica mostra un andamento decrescente che, su un intervallo limitato di valori di $k$, risulta visivamente compatibile con una legge di potenza (\textit{power law}), esprimibile come
     \begin{equation}
-        P(k) \propto k^{-\gamma}.
+        P(k) \propto k^{-\alpha}.
     \end{equation}
-    Per verificare rigorosamente l'ipotesi che la rete segua una legge di potenza (\textit{power law}) del tipo $P(k) \sim k^{-\alpha}$, abbiamo utilizzato il metodo della massima verosimiglianza (MLE) tramite il pacchetto \texttt{powerlaw}\footnote{\url{https://github.com/jeffalstott/powerlaw}}.
-    L'analisi ha identificato un cutoff ottimale a $x_{min} = 5$. Per i gradi superiori a questa soglia, la distribuzione è descritta da un esponente di scaling:
+    Per verificare rigorosamente l'ipotesi che la rete segua tale distribuzione, abbiamo utilizzato il metodo della massima verosimiglianza (MLE) tramite il pacchetto \texttt{powerlaw}\footnote{\url{https://github.com/jeffalstott/powerlaw}}.
+    La MLE è una tecnica statistica che stima i parametri del modello (nel nostro caso, l'esponente $\alpha$) cercando i valori che massimizzano la probabilità che il modello stesso abbia generato i dati osservati. Questo approccio è considerato lo standard di riferimento per le leggi di potenza, poiché evita le distorsioni e gli errori sistematici tipici della semplice regressione lineare su scala logaritmica.
+    L'analisi ha identificato un \textit{cutoff} ottimale a $x_{min} = 5$. Per i gradi superiori a questa soglia, la distribuzione è descritta da un esponente di scaling:
     \begin{equation}
         \alpha = 3.27 \quad (\pm 0.41)
     \end{equation}
-    Sebbene questo valore rientri nel range tipico delle reti sociali ($2 < \alpha < 4$), i test statistici di confronto suggeriscono cautela nell'attribuire alla rete una natura puramente \textit{scale-free}.
-    Il confronto con la distribuzione esponenziale ha restituito un rapporto $R = -0.10$ con un $p$-value di $0.92$, mentre il confronto con la log-normale ha prodotto un $p$-value di $0.49$. 
+    Tale valore si colloca al di sopra dell'intervallo tipico delle reti sociali ($2 \leq \alpha \leq 3$). Di conseguenza, sebbene il modello a legge di potenza offra un adattamento possibile per $x \geq 5$, i test statistici di confronto impongono cautela.
+    Nello specifico, il confronto con la distribuzione esponenziale ha restituito un rapporto di log-verosimiglianza $R = -0.10$ ($p\text{-value} = 0.92$), mentre il confronto con la log-normale ha prodotto $R = -0.68$ ($p\text{-value} = 0.49$).
+    È doveroso sottolineare che tali risultati sono probabilmente influenzati dalla dimensione contenuta della rete ($N=66$ nodi, $E=156$ archi). La scarsità di osservazioni, specialmente nella coda della distribuzione, riduce la potenza statistica dei test, rendendo difficile discriminare nettamente tra modelli con andamenti asintotici simili. Ciò spiega anche l'ampio margine di errore sull'esponente ($\pm 0.41$).
 
-    L'elevato $p$-value indica che, data la dimensione contenuta della rete, non vi è evidenza statistica sufficiente per scartare i modelli alternativi in favore della legge di potenza. In conclusione, pur non potendo definire la rete univocamente come scale-free, l'analisi conferma la sua struttura fortemente eterogenea (\textit{heavy-tailed}), caratterizzata dalla coesistenza di molti nodi periferici e un nucleo ristretto di hub strutturali.
+    In conclusione, l'analisi descrive una rete dalla topologia fortemente asimmetrica: la struttura è dominata da una vasta maggioranza di nodi a basso grado, mentre la probabilità di trovare nodi con connessioni elevate decade rapidamente, senza evidenze sufficienti per confermare una natura puramente \textit{scale-free}.
 
     \subsubsection{Verifica della small-worldness}
-    
-    Al fine di verificare se la rete presenti proprietà di tipo \textit{small-world}, è stata condotta un' analisi sulla componente gigante del grafo, composta da $N=63$ nodi e $M=153$ archi, con un grado medio pari a $\langle k \rangle = 4.86$. Per la rete reale sono stati calcolati il coefficiente di clustering medio $C_{real} = 0.4547$ e la lunghezza media dei cammini minimi $L_{real} = 3.1603$.
-    Per validare statisticamente questi risultati, è stato utilizzato un modello nullo di confronto. Sono stati generati $n=100$ grafi casuali equivalenti (modello Erdős-Rényi) aventi lo stesso numero di nodi e la stessa densità di archi della componente gigante. I valori medi ottenuti dalle simulazioni sono:
+    Al fine di verificare se la rete presenti proprietà di tipo \textit{small-world}, è stata condotta un' analisi sulla componente gigante del grafo, composta da $N=63$ nodi e $M=153$ archi, con un grado medio pari a $\langle k \rangle = 4.86$. 
+    La componente gigante presenta coefficiente di clustering medio $C_{real} = 0.4547$ e lunghezza media dei cammini minimi $L_{real} = 3.1603$.
+    Per validare statisticamente questi risultati, è stato utilizzato un modello nullo di confronto. Sono stati generati 100 grafi casuali equivalenti (modello Erdős-Rényi) aventi lo stesso numero di nodi e archi della componente gigante. I valori medi ottenuti dalle simulazioni sono:
     \begin{itemize}
         \item Coefficiente di clustering random: $C_{rand} \approx 0.0746$
         \item Cammino medio random: $L_{rand} \approx 2.7449$
     \end{itemize}
     Secondo la teoria di Watts e Strogatz, una rete è definita \textit{small-world} se soddisfa contemporaneamente le condizioni $C_{real} \gg C_{rand}$ e $L_{real} \approx L_{rand}$. 
-    
     Nel nostro caso, osserviamo che il clustering reale è significativamente superiore a quello casuale (di un fattore $\approx 6$), mentre la lunghezza media dei cammini rimane comparabile a quella del grafo random.
-    A conferma di ciò, è stato calcolato il coefficiente di \textit{small-worldness} $\sigma$:
-    
+    A conferma quantitativa di ciò, è stato calcolato il coefficiente di \textit{small-worldness} $\sigma$, introdotto da Humphries e Gurney\footnote{M. D. Humphries and K. Gurney, \textit{Network `Small-World-Ness': A Quantitative Method for Determining Canonical Network Equivalence}, PLoS ONE, 2008.}:
     \begin{equation}
-        \sigma = \frac{C_{real} / C_{rand}}{L_{real} / L_{rand}} = 5.29
+        \sigma = \frac{C_{real} / C_{rand}}{L_{real} / L_{rand}} = \frac{6.09}{1.15} = 5.29
     \end{equation}
     Poiché $\sigma > 1$, possiamo concludere che la rete di collaborazione del DMIF presenta forti caratteristiche di \textit{small-world}: essa manifesta un'alta aggregazione locale (i ricercatori tendono a formare gruppi coesi) mantenendo però un'elevata efficienza globale nella trasmissione delle informazioni, grazie alla presenza di ponti interdisciplinari che connettono cluster distanti.
 
