@@ -168,39 +168,55 @@
 
     \newpage
     \subsubsection{Analisi delle comunità}
-    Al fine di identificare gruppi di ricerca coesi all'interno del dipartimento, è stata condotta un'analisi delle comunità utilizzando l'algoritmo di Girvan-Newman.
-    Questo algoritmo lavora rimuovendo progressivamente gli archi con la più alta betweenness, isolando così le comunità naturali del grafo.
-    L'analisi ha rilevato la presenza di \textbf{3 comunità distinte} (Figura~\ref{fig:community_coauthorship_graph}): 
-    \begin{itemize}
-        \item Comunità principale (viola): raggruppa la maggioranza dei ricercatori attivi (56 nodi). Questa comunità raggruppa ricercatori da vari campi disciplinari, più precisamente tutti i ricercatori di informatica e sociologia sono inclusi in questa comunità, insieme ad alcuni di fisica e matematica.
-        \item Comunità matematica (verde): questa comunità è composta da 7 ricercatori, tutti di matematica, solamente due esponenti di questa comunità collaborano con ricercatori esterni al gruppo.
-        \item Comunità fisica (magenta): questa comunità è composta da 3 ricercatori esclusivamente di fisica, è totalmente isolata in quanto nessuno dei componenti collabora con ricercatori esterni al gruppo. Inoltre i nodi di questa comunità risultano essere molto prolifici in termini di pubblicazioni e di collaborazioni tra di loro.
-    \end{itemize}
-    
+    Al fine di identificare gruppi di ricerca coesi all'interno del dipartimento, è stata condotta un'analisi delle comunità mediante l'algoritmo di Girvan-Newman. Tale metodo opera rimuovendo progressivamente gli archi con la più alta \textit{betweenness centrality}, isolando di conseguenza le comunità naturali del grafo.
+    La qualità della suddivisione in comunità è stata valutata attraverso la metrica della modularità ($Q$), calcolata secondo la definizione standard implementata nella libreria \texttt{NetworkX}.
+    Tale metrica quantifica quanto la densità degli archi all'interno delle comunità sia superiore rispetto a quella attesa in un grafo casuale equivalente (stessi nodi e stessi gradi).
+
     \begin{figure}[!h]
         \centering
-        \includegraphics[width=0.9\textwidth]{img/community_based_coauthorship.png}
-        \caption{Grafo di co-authorship del DMIF. I nodi sono colorati per comunità.}
+        \includegraphics[width=0.8\textwidth]{img/community_based_coauthorship.png}
+        \caption{Grafo di co-authorship del DMIF. I nodi sono colorati per comunità. Le etichette rappresentano la macroarea di appartenenza.}
         \label{fig:community_coauthorship_graph}
     \end{figure}
+    \noindent
+    La formula utilizzata è:
+    \begin{equation}
+        Q = \frac{1}{2m} \sum_{i,j} \left( A_{ij} - \frac{k_i k_j}{2m} \right) \delta(c_i, c_j)
+    \end{equation}
+    dove:
+    \begin{itemize}
+        \item $m$ è il numero totale di archi nella rete;
+        \item $A_{ij}$ è l'elemento della matrice di adiacenza (1 se esiste un arco tra i nodi $i$ e $j$, 0 altrimenti);
+        \item $k_i$ e $k_j$ sono i gradi dei nodi $i$ e $j$; il termine $\frac{k_i k_j}{2m}$ rappresenta la probabilità attesa di un collegamento tra $i$ e $j$ nel modello nullo (random);
+        \item $\delta(c_i, c_j)$ vale 1 se i nodi $i$ e $j$ appartengono alla stessa comunità ($c_i = c_j$), e 0 altrimenti.
+    \end{itemize}
+    Valori positivi e alti di $Q$ indicano che i collegamenti avvengono prevalentemente tra nodi dello stesso gruppo, confermando una struttura comunitaria significativa.
 
-    Per comprendere se la struttura a comunità rilevata sia guidata dalle afferenze disciplinari, abbiamo calcolato il coefficiente di assortatività ($r$) sulla variabile \texttt{macro\_area} (es. INFO, MATH, PHYS).
+    L'analisi dell'evoluzione della modularità lungo i livelli del dendrogramma ha permesso di individuare la partizione ottimale al livello 9, dove la modularità raggiunge il valore di picco pari a $Q = 0.5528$.
+    Sono state identificate 11 comunità distinte, caratterizzate da una distribuzione dimensionale eterogenea:
+    \begin{itemize}
+        \item Nuclei principali: emergono due comunità di dimensioni maggiori (rispettivamente 16 e 12 nodi), che rappresentano verosimilmente le aree di ricerca più strutturate e centrali del dipartimento.
+        \item Gruppi medi: sono presenti tre gruppi di media grandezza (uno da 8 nodi e due da 7 nodi), indicativi di team di ricerca stabili ma più circoscritti.
+        \item Micro-comunità: la maggior parte dei gruppi rilevati (6 su 11) ha dimensioni minime, comprese tra 2 e 3 nodi. Questo dato suggerisce la presenza di numerose collaborazioni a coppie o triadi che operano in relativo isolamento rispetto al resto della rete (componenti periferiche o nicchie specialistiche).
+    \end{itemize}
+
+    Sebbene l'algoritmo di Girvan-Newman identifichi 11 comunità strutturali basate esclusivamente sulla topologia del grafo, queste non coincidono necessariamente con le macro-aree disciplinari del dipartimento (INFO, MATH, PHYS, IINF, GSPS). Per valutare in che misura la struttura comunitaria sia influenzata dalle afferenze scientifiche, è stato calcolato il coefficiente di assortatività ($r$) rispetto alla variabile \texttt{macro\_area}.
     Il coefficiente ottenuto è:
     \begin{equation}
         r = 0.4576
     \end{equation}
 
-    Questo valore indica una moderata ma significativa omofilia disciplinare. Il segno positivo del coefficiente conferma che i ricercatori mostrano una marcata propensione a collaborare con colleghi appartenenti alla stessa macro area, piuttosto che con ricercatori di ambiti differenti. In altri termini, la probabilità di osservare collaborazioni intra-area risulta sensibilmente superiore a quella attesa in un contesto privo di preferenze disciplinari.
-    Tuttavia, il valore è distante da 1 (che indicherebbe una segregazione perfetta), suggerendo la presenza di collaborazioni interdisciplinari.
-    Per analizzare nel dettaglio queste interazioni, abbiamo calcolato la \textit{Mixing Matrix}, visualizzata sotto forma di heatmap in Figura \ref{fig:mixing_matrix}. Ogni cella $(i, j)$ della matrice rappresenta la frazione degli archi totali della rete che collegano un nodo dell'area $i$ a un nodo dell'area $j$.
+    Il segno positivo del coefficiente conferma una marcata tendenza all'omofilia: i ricercatori mostrano una propensione a collaborare con colleghi appartenenti alla stessa macro-area, piuttosto che con ricercatori di ambiti differenti.
+    Tuttavia, il valore, essendo distante da 1 (segregazione perfetta), suggerisce la presenza non trascurabile di collaborazioni interdisciplinari.
+    Per analizzare nel dettaglio queste interazioni, è stata calcolata la \textit{Mixing Matrix}, riportata sotto forma di heatmap in Figura \ref{fig:mixing_matrix}. Ogni cella $(i, j)$ rappresenta la frazione degli archi totali della rete che collegano un nodo dell'area $i$ a un nodo dell'area $j$.
 
     \begin{figure}[!h]
         \centering
         \includegraphics[width=0.7\textwidth]{img/mixing_matrix.png}
-        \caption{Mixing matrix}
+        \caption{Mixing Matrix}
         \label{fig:mixing_matrix}
     \end{figure}
 
-    Dall'analisi della matrice emerge chiaramente una forte coesione interna, testimoniata dalla concentrazione dei valori massimi lungo la diagonale principale (soprattutto per l'area INFO), segno che la produzione scientifica rimane prevalentemente intra-settoriale. Tuttavia, tale omofilia non preclude forme di interdisciplinarità selettiva: i valori extra-diagonali rivelano infatti specifici ``ponti'' di collaborazione, particolarmente attivi tra l'area informatica, ingegneristica e quella matematica. Al contrario, il settore della fisica appare più isolato, tendendo a formare cluster chiusi.
-
+    Dall'analisi della matrice emerge una forte coesione interna, evidenziata dal fatto che i valori di interazione più elevati per ciascuna macro-area si collocano lungo la diagonale principale (soprattutto per l'area INFO), indicatore di una produzione scientifica prevalentemente intra-settoriale. Ciononostante, i valori extra-diagonali rivelano forme di interdisciplinarità selettiva.
+    Questa lettura è coerente con le comunità individuate: ad esempio, la fisica si suddivide in due micro-comunità distinte ma entrambe completamente interne alla macro-area, mentre la matematica forma due comunità omogenee, pur mostrando alcuni nodi che si integrano in gruppi interdisciplinari. Nel complesso, la struttura comunitaria riflette una combinazione di fattori: da un lato l'omofilia disciplinare, dall'altro la presenza di collaborazioni trasversali che contribuiscono alla formazione di comunità miste.
 \end{document}
