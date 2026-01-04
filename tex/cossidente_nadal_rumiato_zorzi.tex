@@ -158,8 +158,8 @@
         \item Coefficiente di clustering random: $C_{rand} \approx 0.0746$
         \item Cammino medio random: $L_{rand} \approx 2.7449$
     \end{itemize}
-    Secondo la teoria di Watts e Strogatz, una rete è definita \textit{small-world} se soddisfa contemporaneamente le condizioni $C_{real} \gg C_{rand}$ e $L_{real} \approx L_{rand}$. 
-    Nel nostro caso, osserviamo che il clustering reale è significativamente superiore a quello casuale (di un fattore $\approx 6$), mentre la lunghezza media dei cammini rimane comparabile a quella del grafo random.
+    Secondo la teoria di Watts e Strogatz, una rete è definibile \textit{small-world} quando soddisfa contemporaneamente le condizioni $C_{real} \gg C_{rand}$ e $L_{real} \approx L_{rand}$. 
+    Nel nostro caso, osserviamo che il coefficiente di clustering reale è significativamente superiore a quello casuale (di un fattore $\approx 6$), mentre la lunghezza media dei cammini rimane comparabile a quella del grafo random.
     A conferma quantitativa di ciò, è stato calcolato il coefficiente di \textit{small-worldness} $\sigma$, introdotto da Humphries e Gurney\footnote{M. D. Humphries and K. Gurney, \textit{Network `Small-World-Ness': A Quantitative Method for Determining Canonical Network Equivalence}, PLoS ONE, 2008.}:
     \begin{equation}
         \sigma = \frac{C_{real} / C_{rand}}{L_{real} / L_{rand}} = \frac{6.09}{1.15} = 5.29
@@ -197,7 +197,7 @@
     \begin{itemize}
         \item Nuclei principali: emergono due comunità di dimensioni maggiori (rispettivamente 16 e 12 nodi), che rappresentano verosimilmente le aree di ricerca più strutturate e centrali del dipartimento.
         \item Gruppi medi: sono presenti tre gruppi di media grandezza (uno da 8 nodi e due da 7 nodi), indicativi di team di ricerca stabili ma più circoscritti.
-        \item Micro-comunità: la maggior parte dei gruppi rilevati (6 su 11) ha dimensioni minime, comprese tra 2 e 3 nodi. Questo dato suggerisce la presenza di numerose collaborazioni a coppie o triadi che operano in relativo isolamento rispetto al resto della rete (componenti periferiche o nicchie specialistiche).
+        \item Micro-comunità: Oltre la metà dei gruppi rilevati (6 su 11) è costituita da coppie o triadi. Tale evidenza denota la prevalenza di collaborazioni ristrette che agiscono in modo isolato rispetto alla struttura principale, configurandosi come componenti periferiche o nicchie specializzate. A sostegno di quest'ultima affermazione, si osserva che ognuna di queste comunità è strettamente legata a una specifica macro-area disciplinare, suggerendo che la loro coesione derivi da interessi di ricerca altamente focalizzati.
     \end{itemize}
 
     Sebbene l'algoritmo di Girvan-Newman identifichi 11 comunità strutturali basate esclusivamente sulla topologia del grafo, queste non coincidono necessariamente con le macro-aree disciplinari del dipartimento (INFO, MATH, PHYS, IINF, GSPS). Per valutare in che misura la struttura comunitaria sia influenzata dalle afferenze scientifiche, è stato calcolato il coefficiente di assortatività ($r$) rispetto alla variabile \texttt{macro\_area}.
