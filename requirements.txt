@@ -28,6 +28,7 @@ kiwisolver==1.4.9
 MarkupSafe==3.0.3
 matplotlib==3.10.7
 matplotlib-inline==0.2.1
+mpmath==1.3.0
 nest-asyncio==1.6.0
 networkx==3.6
 numpy==2.3.5
@@ -37,6 +38,7 @@ parso==0.8.5
 pexpect==4.9.0
 pillow==12.0.0
 platformdirs==4.5.0
+powerlaw==2.0.0
 prompt_toolkit==3.0.52
 psutil==7.1.3
 ptyprocess==0.7.0
@@ -49,11 +51,13 @@ pytz==2025.2
 pyvis==0.3.2
 pyzmq==27.1.0
 requests==2.32.5
+scipy==1.16.3
 seaborn==0.13.2
 six==1.17.0
 soupsieve==2.8
 stack-data==0.6.3
 tornado==6.5.2
+tqdm==4.67.1
 traitlets==5.14.3
 typing_extensions==4.15.0
 tzdata==2025.2
