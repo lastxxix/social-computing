@@ -1,0 +1,222 @@
+\documentclass{article}
+\usepackage[italian]{babel}
+\usepackage{array}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{hyperref}
+\usepackage{pdfpages}
+\usepackage{xcolor}
+\usepackage{subfigure}
+\usepackage{amsmath}
+\usepackage{relsize}
+\usepackage{amsfonts}
+\usepackage{array}
+\usepackage{subcaption}
+\usepackage{graphicx}
+\hypersetup{hidelinks}
+
+\begin{document}
+
+    \begin{titlepage}
+        \centering
+      
+        
+        {\Large \textsc{Università degli Studi di Udine}} \\[0.5cm]
+        {\large Dipartimento di Scienze Matematiche, Informatiche e Fisiche} \\[1.5cm]
+        
+        \includegraphics[width=0.35\textwidth]{img/uniud_logo.pdf} \\[2cm]
+        
+        {\huge \textbf{Progetto di Social Computing}} \\[3cm]
+        %{\Large ANALISI PUBBLICAZIONI \\ AFFERENTI DMIF} \\[3cm]
+       
+        \normalsize{
+            \begin{tabular}{ l l l }
+                166898  &   Cossidente Davide     & cossidente.davide@spes.uniud.it \\
+                167372  &   Nadal Mattia          & nadal.mattia@spes.uniud.it \\
+                168062  &   Rumiato Joshua        & rumiato.joshua@spes.uniud.it \\
+                167341  &   Zorzi Luca            & zorzi.luca001@spes.uniud.it \\
+            \end{tabular}
+        }
+        \vfill
+        
+        {\large Anno Accademico 2025/2026} \\[0.3cm]
+        {\large \today} \\[0.5cm]
+        
+        
+    \end{titlepage}
+    \tableofcontents
+    \newpage
+    \section{Introduzione}
+
+    Il presente elaborato illustra i risultati dell'analisi condotta sulle dinamiche di collaborazione scientifica all'interno del Dipartimento di Scienze Matematiche, Informatiche e Fisiche (DMIF) dell'Università degli Studi di Udine.
+    L'obiettivo del progetto è applicare le metodologie e le metriche studiate nel corso di Social Computing per esplorare la struttura sociale sottostante la produzione accademica.
+
+    \section{Obiettivi dell'analisi}
+    TODO:
+
+    \section{Raccolta dati}
+    La costruzione del dataset necessario per l'analisi bibliometrica ha seguito un processo sequenziale suddiviso in quattro fasi principali: identificazione degli afferenti, estrazione delle pubblicazioni, recupero dei profili Scopus e pulizia dei dati.
+    \subsection{Identificazione degli afferenti}
+    Il primo passo è consistito nel censire i ricercatori e i professori attualmente afferenti al dipartimento. Poichè non era disponibile un elenco strutturato a priori, è stato sviluppato uno \textit{scraper web} con lo scopo di estrarre informazioni anagrafiche direttamente dalla pagina ufficiale\footnote{\url{https://tinyurl.com/dmif-staff}} del personale docente e ricercatore del DMIF.
+
+    \subsection{Ricerca ed estrazione delle pubblicazioni}
+    A partire dalla lista dei nominativi estratti, è stata effettuata una ricerca tramite le API di Scopus per recuperare lo storico delle pubblicazioni scientifiche.
+    Per ogni nominativo è stata lanciata una query per ottenere i documenti associati, scaricando per ciascuno i metadati essenziali: titolo, data, abstract, lista dei co-autori, affiliazioni e numero di citazioni.
+
+    \subsection{Identificazione e consolidamento degli autori }
+    Successivamente, analizzando i metadati delle pubblicazioni recuperate, sono stati estratti e consolidati gli identificativi univoci dei ricercatori.
+    Questa fase ha richiesto un'attenzione particolare per risolvere le ambiguità. Sebbene per la maggior parte dei ricercatori l'associazione sia stata automatica filtrando per l'affiliazione ``Università degli Studi di Udine'', per alcuni profili è stato necessario un intervento manuale.
+
+    Un caso emblematico è stato quello del Prof. Giorgio Brajnik, le cui pubblicazioni su Scopus risultano sotto l'affiliazione ``Interaction Design Solutions Srl'' anziché ``Università degli Studi di Udine''. Per questi casi, gli identificativi dei ricercatori sono stati recuperati e verificati manualmente per garantire che le loro pubblicazioni venissero correttamente incluse nel grafo del dipartimento.
+
+    Un'ulteriore problematica emersa in questa fase è stata la presenza di molteplici identificativi riferiti allo stesso ricercatore. Il problema è stato risolto confrontando nomi e affiliazioni e sostituendo sistematicamente gli identificativi ridondanti con un unico codice, mantenendo il primo come riferimento.
+    \subsection{Pulizia e salvataggio del dataset}
+    I dati raccolti sono stati infine normalizzati e puliti (rimozione duplicati e standardizzazione di date e macro-aree di ricerca) ed esportati nei file definitivi \texttt{authors.parquet} e \texttt{publications.parquet}.
+
+    \newpage
+    \section{Analisi e risultati}
+    \subsection{Collaborazioni interne al DMIF}
+    Il grafo di co-authorship è costituito da nodi che rappresentano i ricercatori afferenti al DMIF, la dimensione dei nodi è direttamente proporzionale al numero di pubblicazioni del ricercatore.
+    I nodi sono connessi da archi non orientati che indicano la presenza di almeno una pubblicazione in co-authorship tra i due ricercatori. Il peso e lo spessore dell'arco sono proporzionali al numero di pubblicazioni condivise.
+    In fase di pre-elaborazione dei dati, è stata effettuata un'operazione di filtraggio per escludere i ricercatori che non presentavano collaborazioni interne al dipartimento. Nello specifico, sono stati rimossi 22 nodi isolati (grado $d=0$), portando la rete finale a una dimensione di 66 nodi e 156 archi.
+    Questa scelta metodologica ci ha permesso di calcolare le metriche esclusivamente sulla porzione attiva della rete sociale, evitando distorsioni.
+    
+    \subsubsection{Proprietà globali e metriche di centralità}
+ 
+    La rete mostra una densità pari a 0.073, valore coerente con la natura delle reti di collaborazione scientifica, tipicamente caratterizzate da una struttura sparsa.
+    Tuttavia, il dato più significativo è la connettività: il 95.5\% dei ricercatori (63 su 66) appartiene alla \textit{Giant Component}. Questo dimostra l'esistenza di un solido  ``core'' collaborativo che unisce quasi la totalità degli autori considerati, garantendo che le informazioni e le competenze possano fluire trasversalmente tra le diverse aree disciplinari.
+
+    \begin{figure}[!h]
+        \centering
+        \includegraphics[width=0.9\textwidth]{img/subject_based_coauthorship.png}
+        \caption{Grafo delle collaborazioni interne al DMIF. I nodi sono colorati per macro-area.}
+        \label{fig:subject_coauthorship_graph}
+    \end{figure}
+    
+    Approfondendo l'analisi a livello locale, al fine di individuare i nodi chiave che sostengono la struttura della rete, sono state considerate diverse metriche di centralità. In primo luogo, la \textbf{degree centrality}, che misura il numero di collaborazioni dirette di ciascun ricercatore, consente di identificare gli hub della rete, evidenziando la presenza di nodi particolarmente connessi.
+    Un ruolo complementare ma altrettanto rilevante emerge dall'analisi della \textbf{betweenness centrality}, indicatore della capacità di un nodo di fungere da ponte tra gruppi differenti. Valori elevati di questa metrica segnalano una posizione strategica per la coesione complessiva della rete, in quanto tali nodi facilitano il flusso di informazioni tra sottogruppi altrimenti debolmente interconnessi.
+    Infine, l'analisi della \textbf{closeness centrality}, che misura la distanza media di un nodo da tutti gli altri, fornisce un'ulteriore conferma della struttura complessiva della rete.
+
+    \begin{table}[!h]
+        \centering 
+        \begin{tabular}{l|lc|lc|lc}
+            \hline
+            \textbf{Rank} 
+            & \textbf{Nome (Degree)} & \textbf{D} 
+            & \textbf{Nome (Betweenness)} & \textbf{B}
+            & \textbf{Nome (Closeness)} & \textbf{C} \\
+            \hline
+            1 & Gian Luca Foresti & 19 & Gian Luca Foresti & 0.328 & Gian Luca Foresti & 0.473 \\
+            2 & Ivan Scagnetto & 14 & Marino Miculan & 0.169 & Angelo Montanari & 0.419 \\
+            3 & Marino Miculan & 12 & Carla Piazza & 0.164 & Marino Miculan & 0.414 \\
+            4 & Alberto Policriti & 12 & Angelo Montanari & 0.142 & Carla Piazza & 0.411 \\
+            5 & Angelo Montanari & 11 & Giuseppe Serra & 0.139 & Giuseppe Serra & 0.411 \\
+            \hline
+        \end{tabular}
+        \caption{Top 5 ricercatori per degree, betweenness e closeness centrality.}
+        \label{tab:centrality}
+    \end{table}
+
+    La Tabella~\ref{tab:centrality} mostra una marcata sovrapposizione tra i ricercatori più rilevanti secondo le diverse metriche di centralità, evidenziando l'esistenza di nodi che ricoprono ruoli chiave su più livelli strutturali della rete. 
+    
+    In particolare, Gian Luca Foresti emerge come nodo dominante, risultando primo per ognuna delle tre metriche di centralità. Ciò indica non solo un elevato numero di collaborazioni dirette, ma anche una posizione strategica nel collegare sottogruppi distinti e una distanza media ridotta rispetto al resto della rete.
+    Altri ricercatori, quali Carla Piazza e Giuseppe Serra, presentano valori elevati di betweenness e closeness pur non figurando tra i nodi con grado massimo. 
+    Questo suggerisce che la loro importanza non derivi tanto dal numero di collaborazioni, quanto dalla loro collocazione strutturale, che consente di mantenere connessi diversi sottogruppi e di ridurre le distanze globali all'interno della rete.
+    
+    \subsubsection{Distribuzione dei gradi e reti scale-free}
+
+    Per comprendere la topologia della rete, è stata analizzata la distribuzione dei gradi $P(k)$, definita come la probabilità che un nodo scelto a caso abbia esattamente $k$ connessioni (collaboratori). La distribuzione dei gradi rappresenta uno strumento fondamentale per caratterizzare la struttura globale della rete.
+    Il grafico della distribuzione dei gradi (Figura \ref{fig:degree_distribution}) evidenzia un andamento fortemente asimmetrico, con una concentrazione di nodi a basso grado e una coda lunga che indica la presenza di pochi nodi altamente connessi (hub).
+
+    \begin{figure}[!h]
+        \centering
+        \includegraphics[width=0.9\linewidth]{img/degree_distribution.png}
+        \caption{Analisi della distribuzione dei gradi. \textbf{Sinistra:} Istogramma delle frequenze su scala lineare. \textbf{Destra:} Distribuzione di probabilità su scala doppio-logaritmica (log-log).}
+        \label{fig:degree_distribution}
+    \end{figure}
+
+    L'analisi della distribuzione in scala logaritmica mostra un andamento decrescente che, su un intervallo limitato di valori di $k$, risulta visivamente compatibile con una legge di potenza (\textit{power law}), esprimibile come
+    \begin{equation}
+        P(k) \propto k^{-\alpha}.
+    \end{equation}
+    Per verificare rigorosamente l'ipotesi che la rete segua tale distribuzione, abbiamo utilizzato il metodo della massima verosimiglianza (MLE) tramite il pacchetto \texttt{powerlaw}\footnote{\url{https://github.com/jeffalstott/powerlaw}}.
+    La MLE è una tecnica statistica che stima i parametri del modello (nel nostro caso, l'esponente $\alpha$) cercando i valori che massimizzano la probabilità che il modello stesso abbia generato i dati osservati. Questo approccio è considerato lo standard di riferimento per le leggi di potenza, poiché evita le distorsioni e gli errori sistematici tipici della semplice regressione lineare su scala logaritmica.
+    L'analisi ha identificato un \textit{cutoff} ottimale a $x_{min} = 5$. Per i gradi superiori a questa soglia, la distribuzione è descritta da un esponente di scaling:
+    \begin{equation}
+        \alpha = 3.27 \quad (\pm 0.41)
+    \end{equation}
+    Tale valore si colloca al di sopra dell'intervallo tipico delle reti sociali ($2 \leq \alpha \leq 3$). Di conseguenza, sebbene il modello a legge di potenza offra un adattamento possibile per $x \geq 5$, i test statistici di confronto impongono cautela.
+    Nello specifico, il confronto con la distribuzione esponenziale ha restituito un rapporto di log-verosimiglianza $R = -0.10$ ($p\text{-value} = 0.92$), mentre il confronto con la log-normale ha prodotto $R = -0.68$ ($p\text{-value} = 0.49$).
+    È doveroso sottolineare che tali risultati sono probabilmente influenzati dalla dimensione contenuta della rete (66 nodi, 156 archi). La scarsità di osservazioni, specialmente nella coda della distribuzione, riduce la potenza statistica dei test, rendendo difficile discriminare nettamente tra modelli con andamenti asintotici simili. Ciò spiega anche l'ampio margine di errore sull'esponente ($\pm 0.41$).
+
+    In conclusione, l'analisi descrive una rete dalla topologia fortemente asimmetrica: la struttura è dominata da una vasta maggioranza di nodi a basso grado, mentre la probabilità di trovare nodi con connessioni elevate decade rapidamente, senza evidenze sufficienti per confermare una natura puramente \textit{scale-free}.
+
+    \subsubsection{Verifica della small-worldness}
+    Al fine di verificare se la rete presenti proprietà di tipo \textit{small-world}, è stata condotta un' analisi sulla componente gigante del grafo, composta da 63 nodi e 153 archi, con un grado medio pari a $\langle k \rangle = 4.86$. 
+    La componente gigante presenta coefficiente di clustering medio $C_{real} = 0.4547$ e lunghezza media dei cammini minimi $L_{real} = 3.1603$.
+    Per validare statisticamente questi risultati, è stato utilizzato un modello nullo di confronto. Sono stati generati 100 grafi casuali equivalenti (modello Erdős-Rényi) aventi lo stesso numero di nodi e archi della componente gigante. I valori medi ottenuti dalle simulazioni sono:
+    \begin{itemize}
+        \item Coefficiente di clustering random: $C_{rand} \approx 0.0746$
+        \item Cammino medio random: $L_{rand} \approx 2.7449$
+    \end{itemize}
+    Secondo la teoria di Watts e Strogatz, una rete è definibile \textit{small-world} quando soddisfa contemporaneamente le condizioni $C_{real} \gg C_{rand}$ e $L_{real} \approx L_{rand}$. 
+    Nel nostro caso, osserviamo che il coefficiente di clustering reale è significativamente superiore a quello casuale (di un fattore $\approx 6$), mentre la lunghezza media dei cammini rimane comparabile a quella del grafo random.
+    A conferma quantitativa di ciò, è stato calcolato il coefficiente di \textit{small-worldness} $\sigma$, introdotto da Humphries e Gurney\footnote{M. D. Humphries and K. Gurney, \textit{Network `Small-World-Ness': A Quantitative Method for Determining Canonical Network Equivalence}, PLoS ONE, 2008.}:
+    \begin{equation}
+        \sigma = \frac{C_{real} / C_{rand}}{L_{real} / L_{rand}} = \frac{6.09}{1.15} = 5.29
+    \end{equation}
+    Poiché $\sigma > 1$, possiamo concludere che la rete di collaborazione del DMIF presenta forti caratteristiche di \textit{small-world}: essa manifesta un'alta aggregazione locale (i ricercatori tendono a formare gruppi coesi) mantenendo però un'elevata efficienza globale nella trasmissione delle informazioni, grazie alla presenza di ponti interdisciplinari che connettono cluster distanti.
+
+    \newpage
+    \subsubsection{Analisi delle comunità}
+    Al fine di identificare gruppi di ricerca coesi all'interno del dipartimento, è stata condotta un'analisi delle comunità mediante l'algoritmo di Girvan-Newman. Tale metodo opera rimuovendo progressivamente gli archi con la più alta \textit{edge betweenness}, isolando di conseguenza le comunità naturali del grafo.
+    La qualità della suddivisione in comunità è stata valutata attraverso la metrica della modularità ($Q$), calcolata secondo la definizione standard implementata nella libreria \texttt{NetworkX}.
+    Tale metrica quantifica quanto la densità degli archi all'interno delle comunità sia superiore rispetto a quella attesa in un grafo casuale equivalente (stessi nodi e stessi gradi).
+
+    \begin{figure}[!h]
+        \centering
+        \includegraphics[width=0.8\textwidth]{img/community_based_coauthorship.png}
+        \caption{Grafo di co-authorship del DMIF. I nodi sono colorati per comunità. Le etichette rappresentano la macroarea di appartenenza.}
+        \label{fig:community_coauthorship_graph}
+    \end{figure}
+    \noindent
+    La formula utilizzata è:
+    \begin{equation}
+        Q = \frac{1}{2m} \sum_{i,j} \left( A_{ij} - \frac{k_i k_j}{2m} \right) \delta(c_i, c_j)
+    \end{equation}
+    dove:
+    \begin{itemize}
+        \item $m$ è il numero totale di archi nella rete;
+        \item $A_{ij}$ è l'elemento della matrice di adiacenza (1 se esiste un arco tra i nodi $i$ e $j$, 0 altrimenti);
+        \item $k_i$ e $k_j$ sono i gradi dei nodi $i$ e $j$; il termine $\frac{k_i k_j}{2m}$ rappresenta la probabilità attesa di un collegamento tra $i$ e $j$ nel modello nullo (random);
+        \item $\delta(c_i, c_j)$ vale 1 se i nodi $i$ e $j$ appartengono alla stessa comunità ($c_i = c_j$), e 0 altrimenti.
+    \end{itemize}
+    Valori positivi e alti di $Q$ indicano che i collegamenti avvengono prevalentemente tra nodi dello stesso gruppo, confermando una struttura comunitaria significativa.
+
+    L'analisi dell'evoluzione della modularità lungo i livelli del dendrogramma ha permesso di individuare la partizione ottimale al livello 9, dove la modularità raggiunge il valore di picco pari a $Q = 0.5528$.
+    Sono state identificate 11 comunità distinte, caratterizzate da una distribuzione dimensionale eterogenea:
+    \begin{itemize}
+        \item Nuclei principali: emergono due comunità dominanti (16 e 12 nodi) che rappresentano le aree più strutturate e centrali. La loro morfologia evidenzia una chiara divisione tematica: il primo cluster, color magenta, è caratterizzato dai settori INFO e MATH ed è verosimilmente riconducibile a filoni di informatica teorica. Il secondo, di colore blu, aggrega i settori INFO e IINF e delinea invece un’area di informatica applicata. Nonostante questa polarizzazione, la presenza legami inter-cluster suggerisce uno scambio di conoscenze tra i due mondi.
+        \item Gruppi medi: si osservano tre raggruppamenti di entità intermedia (uno da 8 e due da 7 nodi) che indicano team di ricerca stabili ma operanti in ambiti più circoscritti. Tali formazioni tendono alla segregazione disciplinare.
+        \item Micro-comunità: oltre la metà dei gruppi rilevati (6 su 11) presenta dimensioni ridotte (2 o 3 nodi). Tale evidenza denota la prevalenza di collaborazioni ristrette che agiscono in modo isolato rispetto alla struttura principale, configurandosi come componenti periferiche o nicchie specializzate. A sostegno di quest'ultima affermazione, si osserva che ognuna di queste comunità è strettamente legata a una specifica macro-area disciplinare, suggerendo che la loro coesione derivi da interessi di ricerca altamente focalizzati.
+    \end{itemize}
+
+    Sebbene l'algoritmo di Girvan-Newman identifichi 11 comunità strutturali basate esclusivamente sulla topologia del grafo, queste non coincidono necessariamente con le macro-aree disciplinari del dipartimento (INFO, MATH, PHYS, IINF, GSPS). Per valutare in che misura la struttura comunitaria sia influenzata dalle afferenze scientifiche, è stato calcolato il coefficiente di assortatività ($r$) rispetto alla variabile \texttt{macro\_area}.
+    Il coefficiente ottenuto è:
+    \begin{equation}
+        r = 0.4576
+    \end{equation}
+
+    Il segno positivo del coefficiente conferma una marcata tendenza all'omofilia: i ricercatori mostrano una propensione a collaborare con colleghi appartenenti alla stessa macro-area, piuttosto che con ricercatori di ambiti differenti.
+    Tuttavia, il valore, essendo distante da 1 (segregazione perfetta), suggerisce la presenza non trascurabile di collaborazioni interdisciplinari.
+    Per analizzare nel dettaglio queste interazioni, è stata calcolata la \textit{Mixing Matrix}, riportata sotto forma di heatmap in Figura \ref{fig:mixing_matrix}. Ogni cella $(i, j)$ rappresenta la frazione degli archi totali della rete che collegano un nodo dell'area $i$ a un nodo dell'area $j$.
+
+    \begin{figure}[!h]
+        \centering
+        \includegraphics[width=0.7\textwidth]{img/mixing_matrix.png}
+        \caption{Mixing Matrix}
+        \label{fig:mixing_matrix}
+    \end{figure}
+
+    Dall'analisi della matrice emerge una forte coesione interna, evidenziata dal fatto che i valori di interazione più elevati per ciascuna macro-area si collocano lungo la diagonale (soprattutto per l'area INFO), indicatore di una produzione scientifica prevalentemente intra-settoriale. Ciononostante, i valori extra-diagonale rivelano forme di interdisciplinarità selettiva.
+    Questa lettura è coerente con le comunità individuate: ad esempio, la fisica si suddivide in due micro-comunità distinte ma entrambe completamente interne alla macro-area, mentre la matematica forma due comunità omogenee, pur mostrando alcuni nodi che si integrano in gruppi interdisciplinari. Nel complesso, la struttura comunitaria riflette una combinazione di fattori: da un lato l'omofilia disciplinare, dall'altro la presenza di collaborazioni trasversali che contribuiscono alla formazione di comunità miste.
+\end{document}

@@ -1,3 +1,20 @@
 src/.env
 .venv/
 .DS_Store
+
+# auxiliary latex files
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.synctex.gz
+
+# latex compiler files
+*.fdb_latexmk
+*.fls
+*.bak
+*.sav
+
+__pycache__/
