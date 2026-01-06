@@ -48,13 +48,19 @@
     \section{Introduzione}
 
     Il presente elaborato illustra i risultati dell'analisi condotta sulle dinamiche di collaborazione scientifica all'interno del Dipartimento di Scienze Matematiche, Informatiche e Fisiche (DMIF) dell'Università degli Studi di Udine.
-    L'obiettivo del progetto è applicare le metodologie e le metriche studiate nel corso di Social Computing per esplorare la struttura sociale sottostante la produzione accademica.
 
     \section{Obiettivi dell'analisi}
-    TODO:
-
+    L'obiettivo del progetto è applicare le metodologie e le metriche studiate nel corso di Social Computing per esplorare la struttura sociale sottostante la produzione accademica.
+    
+    Nello specifico, a partire dai dati bibliometrici estratti dalla banca dati Scopus, l'analisi si propone di raggiungere i seguenti obiettivi specifici:
+    \begin{itemize}
+        \item \textbf{Modellazione della rete di collaborazione:} Costruire il grafo di co-authorship degli afferenti al dipartimento per analizzarne le proprietà topologiche globali, quali la densità e la connessione della componente gigante, verificando l'esistenza di un nucleo collaborativo coeso.
+        \item \textbf{Individuazione degli attori chiave:} identificare i ricercatori più influenti all'interno della rete tramite il calcolo di metriche di centralità (Degree, Betweenness e Closeness Centrality), al fine di riconoscere gli hub scientifici e i ``ponti'' che favoriscono il flusso di informazioni tra gruppi diversi.
+        \item \textbf{Verifica dei modelli di rete:} analizzare la distribuzione dei gradi e le metriche di clustering per determinare se la rete del DMIF segua modelli noti in letteratura, verificando in particolare l'ipotesi di rete Scale-Free (legge di potenza) e la presenza di proprietà Small-World.
+        \item \textbf{Rilevamento delle comunità e interdisciplinarità:} applicare l'algoritmo di community detection di Girvan-Newman. Verificare tramite coefficienti di assortatività e Mixing Matrix il livello di omofilia rispetto alle macro-aree disciplinari, evidenziando il grado di collaborazione intra e interdisciplinare.
+    \end{itemize}
     \section{Raccolta dati}
-    La costruzione del dataset necessario per l'analisi bibliometrica ha seguito un processo sequenziale suddiviso in quattro fasi principali: identificazione degli afferenti, estrazione delle pubblicazioni, recupero dei profili Scopus e pulizia dei dati.
+    La costruzione dei dataset necessari per l'analisi bibliometrica ha seguito un processo sequenziale suddiviso in quattro fasi principali: identificazione degli afferenti, estrazione delle pubblicazioni, recupero dei profili Scopus e pulizia dei dati.
     \subsection{Identificazione degli afferenti}
     Il primo passo è consistito nel censire i ricercatori e i professori attualmente afferenti al dipartimento. Poichè non era disponibile un elenco strutturato a priori, è stato sviluppato uno \textit{scraper web} con lo scopo di estrarre informazioni anagrafiche direttamente dalla pagina ufficiale\footnote{\url{https://tinyurl.com/dmif-staff}} del personale docente e ricercatore del DMIF.
 
@@ -71,16 +77,14 @@
     Un'ulteriore problematica emersa in questa fase è stata la presenza di molteplici identificativi riferiti allo stesso ricercatore. Il problema è stato risolto confrontando nomi e affiliazioni e sostituendo sistematicamente gli identificativi ridondanti con un unico codice, mantenendo il primo come riferimento.
     \subsection{Pulizia e salvataggio del dataset}
     I dati raccolti sono stati infine normalizzati e puliti (rimozione duplicati e standardizzazione di date e macro-aree di ricerca) ed esportati nei file definitivi \texttt{authors.parquet} e \texttt{publications.parquet}.
-
     \newpage
     \section{Analisi e risultati}
-    \subsection{Collaborazioni interne al DMIF}
     Il grafo di co-authorship è costituito da nodi che rappresentano i ricercatori afferenti al DMIF, la dimensione dei nodi è direttamente proporzionale al numero di pubblicazioni del ricercatore.
     I nodi sono connessi da archi non orientati che indicano la presenza di almeno una pubblicazione in co-authorship tra i due ricercatori. Il peso e lo spessore dell'arco sono proporzionali al numero di pubblicazioni condivise.
     In fase di pre-elaborazione dei dati, è stata effettuata un'operazione di filtraggio per escludere i ricercatori che non presentavano collaborazioni interne al dipartimento. Nello specifico, sono stati rimossi 22 nodi isolati (grado $d=0$), portando la rete finale a una dimensione di 66 nodi e 156 archi.
     Questa scelta metodologica ci ha permesso di calcolare le metriche esclusivamente sulla porzione attiva della rete sociale, evitando distorsioni.
     
-    \subsubsection{Proprietà globali e metriche di centralità}
+    \subsection{Proprietà globali e metriche di centralità}
  
     La rete mostra una densità pari a 0.073, valore coerente con la natura delle reti di collaborazione scientifica, tipicamente caratterizzate da una struttura sparsa.
     Tuttavia, il dato più significativo è la connettività: il 95.5\% dei ricercatori (63 su 66) appartiene alla \textit{Giant Component}. Questo dimostra l'esistenza di un solido  ``core'' collaborativo che unisce quasi la totalità degli autori considerati, garantendo che le informazioni e le competenze possano fluire trasversalmente tra le diverse aree disciplinari.
@@ -122,7 +126,7 @@
     Altri ricercatori, quali Carla Piazza e Giuseppe Serra, presentano valori elevati di betweenness e closeness pur non figurando tra i nodi con grado massimo. 
     Questo suggerisce che la loro importanza non derivi tanto dal numero di collaborazioni, quanto dalla loro collocazione strutturale, che consente di mantenere connessi diversi sottogruppi e di ridurre le distanze globali all'interno della rete.
     
-    \subsubsection{Distribuzione dei gradi e reti scale-free}
+    \subsection{Distribuzione dei gradi e reti scale-free}
 
     Per comprendere la topologia della rete, è stata analizzata la distribuzione dei gradi $P(k)$, definita come la probabilità che un nodo scelto a caso abbia esattamente $k$ connessioni (collaboratori). La distribuzione dei gradi rappresenta uno strumento fondamentale per caratterizzare la struttura globale della rete.
     Il grafico della distribuzione dei gradi (Figura \ref{fig:degree_distribution}) evidenzia un andamento fortemente asimmetrico, con una concentrazione di nodi a basso grado e una coda lunga che indica la presenza di pochi nodi altamente connessi (hub).
@@ -150,7 +154,7 @@
 
     In conclusione, l'analisi descrive una rete dalla topologia fortemente asimmetrica: la struttura è dominata da una vasta maggioranza di nodi a basso grado, mentre la probabilità di trovare nodi con connessioni elevate decade rapidamente, senza evidenze sufficienti per confermare una natura puramente \textit{scale-free}.
 
-    \subsubsection{Verifica della small-worldness}
+    \subsection{Verifica della small-worldness}
     Al fine di verificare se la rete presenti proprietà di tipo \textit{small-world}, è stata condotta un' analisi sulla componente gigante del grafo, composta da 63 nodi e 153 archi, con un grado medio pari a $\langle k \rangle = 4.86$. 
     La componente gigante presenta coefficiente di clustering medio $C_{real} = 0.4547$ e lunghezza media dei cammini minimi $L_{real} = 3.1603$.
     Per validare statisticamente questi risultati, è stato utilizzato un modello nullo di confronto. Sono stati generati 100 grafi casuali equivalenti (modello Erdős-Rényi) aventi lo stesso numero di nodi e archi della componente gigante. I valori medi ottenuti dalle simulazioni sono:
@@ -167,7 +171,7 @@
     Poiché $\sigma > 1$, possiamo concludere che la rete di collaborazione del DMIF presenta forti caratteristiche di \textit{small-world}: essa manifesta un'alta aggregazione locale (i ricercatori tendono a formare gruppi coesi) mantenendo però un'elevata efficienza globale nella trasmissione delle informazioni, grazie alla presenza di ponti interdisciplinari che connettono cluster distanti.
 
     \newpage
-    \subsubsection{Analisi delle comunità}
+    \subsection{Analisi delle comunità}
     Al fine di identificare gruppi di ricerca coesi all'interno del dipartimento, è stata condotta un'analisi delle comunità mediante l'algoritmo di Girvan-Newman. Tale metodo opera rimuovendo progressivamente gli archi con la più alta \textit{edge betweenness}, isolando di conseguenza le comunità naturali del grafo.
     La qualità della suddivisione in comunità è stata valutata attraverso la metrica della modularità ($Q$), calcolata secondo la definizione standard implementata nella libreria \texttt{NetworkX}.
     Tale metrica quantifica quanto la densità degli archi all'interno delle comunità sia superiore rispetto a quella attesa in un grafo casuale equivalente (stessi nodi e stessi gradi).
