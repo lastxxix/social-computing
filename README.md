@@ -52,7 +52,7 @@ social-computing/
 To reproduce the co-authorship network analysis, execute the notebooks in the following order:
 
 1. **Generate graphs**: Run `src/1_dmif_coauthorship/1_graphs.ipynb`
-2. **Analyze networks**: Run `src/1_dmif_coauthorship/2_anlysis.ipynb`
+2. **Analyze networks**: Run `src/1_dmif_coauthorship/2_analysis.ipynb`
 
 You can open the notebooks with:
 ```bash
