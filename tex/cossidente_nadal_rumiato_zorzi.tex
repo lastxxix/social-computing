@@ -81,6 +81,8 @@
     Un'ulteriore problematica emersa in questa fase è stata la presenza di molteplici identificativi riferiti allo stesso ricercatore. Il problema è stato risolto confrontando nomi e affiliazioni e sostituendo sistematicamente gli identificativi ridondanti con un unico codice, mantenendo il primo come riferimento.
     \subsection{Pulizia e salvataggio del dataset}
     I dati raccolti sono stati infine normalizzati e puliti (rimozione duplicati e standardizzazione di date e macro-aree di ricerca) ed esportati nei file definitivi \texttt{authors.parquet} e \texttt{publications.parquet}.
+    Nello specifico, il dataset \texttt{authors}, indicizzato tramite lo \textit{Scopus ID} del ricercatore, aggrega informazioni anagrafiche e accademiche (\texttt{name}, \texttt{surname}, \texttt{role}, \texttt{affiliation\_name}), metriche di impatto (\texttt{h-index}, \texttt{document\_count}) e la classificazione disciplinare fondamentale per l'analisi delle comunità (\texttt{subject\_code}, \texttt{macro\_area}).
+    Il dataset \texttt{publications}, indicizzato tramite l'identificativo univoco del documento, conserva i metadati temporali e contenutistici (\texttt{date}, \texttt{title}, \texttt{abstract}), il conteggio delle citazioni ricevute (\texttt{cited\_by}) e, elemento cruciale per la costruzione della rete di co-authorship, la lista degli identificativi dei co-autori (\texttt{authors\_ids}).
     \newpage
     \section{Analisi e risultati}
     Il grafo di co-authorship è costituito da nodi che rappresentano i ricercatori afferenti al DMIF, la dimensione dei nodi è direttamente proporzionale al numero di pubblicazioni del ricercatore.
