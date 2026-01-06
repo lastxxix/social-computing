@@ -89,7 +89,7 @@
     I nodi sono connessi da archi non orientati che indicano la presenza di almeno una pubblicazione in co-authorship tra i due ricercatori. Il peso e lo spessore dell'arco sono proporzionali al numero di pubblicazioni condivise.
     
     In fase di pre-elaborazione dei dati, è stata effettuata un'operazione di filtraggio per escludere i ricercatori che non presentavano collaborazioni interne al dipartimento. Nello specifico, sono stati rimossi 22 nodi isolati (grado $d=0$), portando la rete finale a una dimensione di 66 nodi e 156 archi.
-    Questa scelta metodologica ci ha permesso di effettuare le successive analisi esclusivamente sulla porzione attiva della rete sociale, evitando distorsioni.
+    La scelta di escludere i nodi isolati e di concentrare l'analisi sulla componente attiva della rete è motivata dall'obiettivo di studiare le dinamiche collaborative effettive, evitando che nodi privi di interazioni interne introducano distorsioni nelle metriche strutturali.
     
     \subsection{Proprietà globali e metriche di centralità}
  
@@ -254,4 +254,50 @@
 
     In conclusione, il DMIF si configura come una rete ``piccolo mondo'' efficiente, sostenuta da pochi attori chiave e strutturata in comunità tematiche ben definite. Se da un lato l'alta modularità favorisce la specializzazione, dall'altro la presenza di ponti interdisciplinari garantisce l'unità scientifica del dipartimento.
 
+    \newpage
+    \appendix
+    \section{Artefatti consegnati}
+    \label{app:artefatti}
+
+    Questa appendice descrive la struttura dei file consegnati e il contenuto delle principali risorse prodotte durante il progetto (dataset, grafi serializzati, visualizzazioni interattive e notebook).%
+
+    \subsection{Struttura della consegna}
+    La consegna è organizzata nelle seguenti cartelle:
+    \begin{itemize}
+        \item \texttt{data/}: dataset utilizzati e prodotti durante la fase di raccolta e pulizia.
+        \item \texttt{graphs/}: serializzazioni JSON dei grafi costruiti a partire dai dataset.
+        \item \texttt{html/}: visualizzazioni interattive dei grafi generate con PyVis.
+        \item \texttt{src/}: notebook e/o script sorgente per riprodurre l'intera pipeline.
+    \end{itemize}
+
+    \subsection{Dataset (\texttt{data/})}
+    I dataset finali utilizzati nelle analisi sono:
+    \begin{itemize}
+        \item \texttt{data/authors.parquet}: tabella degli autori indicizzata tramite Scopus ID.
+        \item \texttt{data/publications.parquet}: tabella delle pubblicazioni indicizzata tramite document ID.
+    \end{itemize}
+
+    \subsection{Grafi serializzati (\texttt{graphs/})}
+    In \texttt{graphs/} sono presenti uno o più grafi (serializzati in JSON) costruiti a partire dai dataset:
+    \begin{itemize}
+        \item \texttt{graphs/subject\_based\_coauthorship.json}: grafo di co-authorship.
+        \item \texttt{graphs/community\_based\_coauthorship.json}: grafo prodotto dall'algoritmo di Girvan-Newman.
+    \end{itemize}
+
+    \subsection{Visualizzazioni interattive (\texttt{html/})}
+    In \texttt{html/} sono incluse le visualizzazioni PyVis dei grafi:
+    \begin{itemize}
+        \item \texttt{html/subject\_based\_coauthorship.html}: grafo di co-authorship.
+        \item \texttt{html/community\_based\_coauthorship.html}: grafo prodotto dall'algoritmo di Girvan-Newman.
+    \end{itemize}
+
+    \subsection{Codice sorgente (\texttt{src/})}
+    La cartella \texttt{src/} contiene notebook/script per riprodurre la pipeline:
+    \begin{itemize}
+        \item \texttt{src/0\_data}: raccolta dati (scraping afferenti), interrogazione API Scopus, pulizia e consolidamento autori.
+        \item \texttt{src/1\_dmif\_coauthorship}: costruzione dei grafi, analisi (metriche/fit/modelli nulli/comunità) e export risultati (JSON/HTML).
+    \end{itemize}
+    \subsection{Repository}
+    Il codice sorgente, i notebook e i file generati sono disponibili nella repository:
+    \url{https://github.com/lastxxix/social-computing}
 \end{document}
